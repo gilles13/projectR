@@ -1,0 +1,69 @@
+---
+title: "Recensement de la population"
+subtitle: "2021"
+classoption: table
+header-includes:
+- \usepackage{xcolor}
+output: pdf_document
+geometry: "left=2cm,right=2cm,top=3cm,bottom=3cm"
+fontsize: 12pt
+params: 
+  region: "93"
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = FALSE, 
+                      warning = FALSE, 
+                      message = FALSE,
+                      fig.pos = "H")
+codereg = params$region
+libreg = 
+    georeg |>
+    filter(REG %in% params$region) |> 
+    pull(LIBELLE)
+# source(file = "../src/codif.R", local = TRUE, encoding = "UTF-8")
+# source(file = "../src/import.R", local = TRUE, encoding = "UTF-8")
+
+```
+
+## Méta
+
+```{r}
+R.version
+```
+
+## Région
+
+Code région `r params$region`
+
+`r libreg`
+
+## Population
+
+```{r}
+nbhab =
+    nbind21 |> 
+    dplyr::filter(REGION == params$region) |> 
+    dplyr::pull(eff)
+```
+
+En `r libreg`, il y a `r nbhab` habitants
+
+
+```{r tab, results='asis'}
+# df |> 
+#   dplyr::filter(niveau == params$region) |> 
+#   dplyr::select() |> 
+#   filter(!is.na(fonction)) |> 
+#   kableExtra::kable(booktabs = T, format = "latex") |> 
+#   kableExtra::kable_styling(latex_options = c(
+#     "striped",
+#     "repeat_header",
+#     "HOLD_position")) |>
+#   kableExtra::column_spec(2, width = "2.5cm") |> 
+#   kableExtra::column_spec(3, width = "3.5cm")
+```
+
+## Contacts 
+
+[equipe@delamortquitue.fr](mailto:@stjocluny13.fr)

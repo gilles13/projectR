@@ -1,0 +1,13 @@
+.Rhistory
+.RData
+.Ruserdata
+.Rproj.user/
+*.Rproj
+*.csv
+*.xls
+*.xlsx
+*.pdf
+*.parquet
+*.tar.gz
+*.Rcheck/
+/output/

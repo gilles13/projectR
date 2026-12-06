@@ -1,0 +1,15 @@
+body{font-family:system-ui,sans-serif;margin:0;background:#f4f6f9;color:#222}
+header{background:#4284f5;color:#fff;padding:14px 24px}header h1{margin:0;font-size:20px}
+.tab-bar{display:flex;gap:4px;background:#fff;padding:0 24px;border-bottom:1px solid #ddd;flex-wrap:wrap}
+.tab-btn{border:0;background:none;padding:12px 18px;cursor:pointer;font-size:15px}
+.tab-btn.active{border-bottom:3px solid #2c7be5;font-weight:600}
+.tab-panel{display:none;padding:24px}.tab-panel.active{display:block}
+.row{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;margin-bottom:16px}
+.col{min-width:0}
+.box{background:#fff;border-radius:8px;padding:16px;box-shadow:0 1px 3px #0002;overflow-x:auto;height:100%;box-sizing:border-box}
+.box h3{margin-top:0;font-size:16px}
+.kpi{background:#fff;border-radius:8px;padding:14px 16px;box-shadow:0 1px 3px #0002}
+.kpi-label{color:#666;font-size:13px}.kpi-value{font-size:28px;font-weight:700}
+.jauge{background:#e9ecef;border-radius:6px;height:24px;overflow:hidden}
+.jauge-bar{height:100%;color:#fff;text-align:center;line-height:24px;font-size:13px}
+@media(max-width:800px){.col{grid-column:span 12 !important}}
