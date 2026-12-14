@@ -34,9 +34,9 @@ glog01 =
        x = "", y = "",
        subtitle = "au 31/12/2021",
        caption = paste0(
-         "Source : Insee, plog ", milrp,
+         "Source : Insee, plog 21",
          "\n",
-         "Métadonnées : ", rmesoperation)) +
+         "Métadonnées : ", rmesoperationRP21)) +
   theme_minimal() +
   theme(
     plot.title = element_text(size = 12),
@@ -83,9 +83,9 @@ gind01 =
        x = "", y = "",
        subtitle = "au 31/12/2021",
        caption = paste0(
-         "Source : Insee, pind ", milrp,
+         "Source : Insee, pind 21",
          "\n",
-         "Métadonnées : ", rmesoperation)) +
+         "Métadonnées : ", rmesoperationRP21)) +
   theme_minimal() +
   theme(
     plot.title = element_text(size = 12),
@@ -98,5 +98,72 @@ gind01 =
 ggsave(filename = file.path(params$dir_out_img, "pind21_01.png"), plot = gind01)
 
 # ------------------------------------------------------------------------------
+# ------------------------------------------------------------------------------
 
+# MAPS
 
+dtg01 =
+    regFM |> 
+    left_join(y = nbind21, by = c("code_insee" = "REGION"))
+
+gmap01 = 
+  ggplot() +
+  geom_sf(data = dtg01, aes(fill = fd1)) +
+  geom_sf_text(data = regFM, aes(label = nom_officiel), size = 2.5) +
+  coord_sf(datum = NA,
+           expand = FALSE) +
+  labs(title = paste0("Régions de france métro"),
+       x = "", y = "", fill = "",
+       subtitle = "au 31/12/2026",
+       caption = paste0(
+         "Source : IGN ®, Insee"
+         )) +
+#   theme_minimal() +
+  theme_void() +
+  theme(
+        plot.title = element_text(size = 12),
+        plot.background = element_rect(fill = 'white', colour = 'white'),
+        plot.margin = margin(0, 0, 0, 0),
+        plot.caption = element_text(hjust = 0,
+                                    colour = "grey50",
+                                    size = 8),
+        title = element_text(hjust = 1, colour = "grey20", size = 40),
+        legend.key = element_rect(fill = NA, colour = NA, linewidth = 30),
+        legend.key.size = unit(1.5, "lines"),
+#         legend.position = "top",
+        legend.text = element_text(colour = "grey20", size = 10))
+
+# gmap01
+
+ggsave(filename = file.path(params$dir_out_img, "map_01.png"),
+       plot = gmap01)
+
+gmap02 =
+  ggplot() +
+  geom_sf(data = depFM, fill = "lightblue") +
+  coord_sf(datum = NA,
+           expand = FALSE) +
+  labs(title = paste0("Départements de france métro"),
+       x = "", y = "",
+       subtitle = "au 31/12/2026",
+       caption = paste0(
+         "Source : IGN ®, Insee"
+         )) +
+  theme_void() +
+  theme(
+        plot.title = element_text(size = 12),
+        plot.background = element_rect(fill = 'white', colour = 'white'),
+        plot.margin = margin(0, 0, 0, 0),
+        plot.caption = element_text(hjust = 0,
+                                    colour = "grey50",
+                                    size = 8),
+        title = element_text(hjust = 1, colour = "grey20", size = 40),
+        legend.key = element_rect(fill = NA, colour = NA, linewidth = 30),
+        legend.key.size = unit(1.5, "lines"),
+        legend.position = "top",
+        legend.text = element_text(colour = "grey20", size = 15))
+
+# gmap02
+
+ggsave(filename = file.path(params$dir_out_img, "map_02.png"),
+       plot = gmap02)

@@ -1,10 +1,17 @@
-## Ma super étude
+## Étude 0001
+
+Un sujet très intéressant ❤️
+
+En 3 parties :
+
+* Structure
+* Évolutions
+* Projections
 
 ### Equipe
 
-+ Chargé d'étude : Gilles Fidani
-
-+ Chef de projet : Adam Smith
+* Chargé d'étude : Gilles Fidani
+* Chef de projet : Adam Smith
 
 ### Format
 
@@ -17,7 +24,3 @@ XY corp. ®
 ### Date de sortie
 
 Bientôt
-
-### Autre
-
-Selon vos désirs

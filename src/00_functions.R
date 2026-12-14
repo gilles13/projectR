@@ -1,4 +1,66 @@
-# 03_functions
+# 00_functions
+# ------------------------------------------------------------------------------
+
+# biblio
+lire_bib = function(path) {
+  refs = bibtex::read.bib(path, encoding = "UTF-8")
+  lapply(seq_along(refs), function(i) {
+    r = refs[i]
+    list(
+      cle       = names(refs)[i],
+      author    = paste(format(r$author, include = c("given", "family")), collapse = " and "),
+      year      = r$year,
+      title     = r$title,
+      journal   = r$journal,
+      booktitle = r$booktitle,
+      publisher = r$publisher,
+      volume    = r$volume,
+      pages     = r$pages,
+      url       = r$url,
+      doi       = r$doi
+    )
+  })
+}
+
+# formater le champ auteurs
+formater_auteurs = function(a) {
+  if (is.null(a) || a == "") return("")
+  aut = trimws(strsplit(a, "\\s+and\\s+")[[1]])
+  if (length(aut) > 2)
+    paste0(paste(aut[-length(aut)], collapse = ", "), " et ", aut[length(aut)])
+  else paste(aut, collapse = " et ")
+}
+
+ref_html = function(r) {
+  url = r$url
+  if (is.null(url) && !is.null(r$doi))
+    url <- paste0("https://doi.org/", sub("^https?://(dx\\.)?doi\\.org/", "", r$doi))
+
+  titre = if (!is.null(url))
+    tags$a(href = url, target = "_blank", rel = "noopener noreferrer", r$title) else r$title
+  support <- r$journal %||% r$booktitle %||% r$publisher %||% r$howpublished
+  details <- paste(c(support,
+                     if (!is.null(r$volume)) paste0("vol. ", r$volume),
+                     if (!is.null(r$pages))  paste0("p. ", gsub("--", "–", r$pages))),
+                   collapse = ", ")
+
+  tags$li(id = r$cle,
+          formater_auteurs(r$author), " (", r$year %||% "s.d.", "). ",
+          titre, ". ", tags$em(details), ".")
+}
+
+`%||%` = function(a, b) if (is.null(a)) b else a
+
+bibliographie = function(path, trier = TRUE) {
+  refs = lire_bib(path)
+  if (trier) {
+    ord = order(vapply(refs, function(r) tolower(r$author %||% ""), ""),
+                 vapply(refs, function(r) r$year %||% "", ""))
+    refs = refs[ord]
+  }
+  tags$ol(class = "biblio", lapply(refs, ref_html))
+}
+
 # ------------------------------------------------------------------------------
 
 # substr from right
@@ -99,9 +161,6 @@ draw_key_fleche = function(data, params, size) {
 # BUILD FLEXDASHBOARD
 # ------------------------------------------------------------------------------
  
-library(flextable)
-library(htmltools)
-
 # --- Contenu -----------------------------------------------------------
 # Texte / markdown -> HTML (commonmark ou markdown si disponibles, sinon <pre>)
 md_file = function(path) {
@@ -127,6 +186,24 @@ plot_html = function(expr, width = 700, height = 400, res = 100) {
   dev.off()
   tags$img(src = base64enc::dataURI(file = f, mime = "image/png"),
            style = "max-width:100%;height:auto;")
+}
+
+# Graphique ggplot -> SVG en ligne, s'étire à 100 % de la largeur du conteneur
+plot_full = function(p, width = 10, height = 6) {
+  f = tempfile(fileext = ".svg"); on.exit(unlink(f))
+  svg(f, width = width, height = height)        # dimensions en pouces
+  print(p)
+  dev.off()
+  svg_txt <- paste(readLines(f, warn = FALSE), collapse = "\n")
+  div(class = "plot-full", HTML(svg_txt))
+}
+
+plot_full_png = function(p, width = 1600, height = 900, res = 150) {
+  f = tempfile(fileext = ".png"); on.exit(unlink(f))
+  png(f, width = width, height = height, res = res)
+  print(p); dev.off()
+  div(class = "plot-full",
+      tags$img(src = base64enc::dataURI(file = f, mime = "image/png")))
 }
 
 # Sorties consoles
@@ -155,7 +232,6 @@ image_emb = function(path, alt = "", width = "100%", legende = NULL) {
     png = "image/png", jpg = , jpeg = "image/jpeg", gif = "image/gif",
     svg = "image/svg+xml", webp = "image/webp", "application/octet-stream")
   src = base64enc::dataURI(file = path, mime = mime)
-
   tags$figure(class = "figure",
     tags$img(src = src, alt = alt, style = paste0("max-width:", width, ";height:auto;")),
     if (!is.null(legende)) tags$figcaption(legende))
@@ -166,6 +242,56 @@ image_url = function(url, alt = "", width = "100%", legende = NULL)
   tags$figure(class = "figure",
     tags$img(src = url, alt = alt, style = paste0("max-width:", width, ";height:auto;")),
     if (!is.null(legende)) tags$figcaption(legende))
+
+# Plusieurs images côte à côte ; elles se partagent la largeur de la box
+images_row = function(paths, height = "100px", gap = "2px",
+                       align = c("left", "center", "right"), alts = NULL) {
+  align = match.arg(align)
+  just  = c(left = "flex-start", center = "center", right = "flex-end")[[align]]
+  if (is.null(alts)) alts = basename(paths)
+  imgs = Map(function(p, a) {
+    ext = tolower(tools::file_ext(p))
+    mime = switch(ext, png = "image/png", jpg = , jpeg = "image/jpeg",
+                   gif = "image/gif", svg = "image/svg+xml",
+                   webp = "image/webp", "application/octet-stream")
+    tags$img(src = base64enc::dataURI(file = p, mime = mime), alt = a,
+             style = paste0("display:block;margin:0;padding:0;height:", height,
+                            ";width:auto;max-width:none;flex:0 0 auto;"))
+  }, paths, alts)
+  div(style = paste0("display:flex;flex-wrap:wrap;align-items:flex-start;",
+                     "justify-content:", just, ";gap:", gap, ";"),
+      unname(imgs))
+}
+
+# Icône issue d'un fichier image (logo, png, svg...)
+icone_fichier = function(path, taille = "44px") {
+  ext  = tolower(tools::file_ext(path))
+  mime = switch(ext, svg = "image/svg+xml", jpg = , jpeg = "image/jpeg", "image/png")
+  tags$img(src = base64enc::dataURI(file = path, mime = mime),
+           style = paste0("width:", taille, ";height:", taille, ";object-fit:contain;"))
+}
+
+# Icône billet de banque (SVG en ligne, prend la couleur du texte)
+icone_billet = HTML('
+<svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor"
+     stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="2" y="6" width="20" height="12" rx="2"/>
+  <circle cx="12" cy="12" r="2.5"/>
+  <path d="M6 10v.01M18 14v.01"/>
+</svg>')
+
+# KPI avec icône : label, valeur, détail optionnel
+kpi_icone = function(label, value, icone, color = "#28a745",
+                      detail = NULL, detail_color = color)
+  div(class = "kpi kpi-icone", style = paste0("border-left:6px solid ", color),
+      div(class = "kpi-texte",
+          div(class = "kpi-label", label),
+          div(class = "kpi-value", value),
+          if (!is.null(detail))
+            div(class = "kpi-detail",
+                style = paste0("color:", detail_color), detail)),
+      div(class = "kpi-icone-img", style = paste0("color:", color), icone))
+
 
 # --- Widgets -----------------------------------------------------------
 kpi = function(label, value, color = "#2c7be5")
@@ -180,23 +306,37 @@ jauge = function(valeur, max = 100, color = "#2c7be5") {
 }
 
 # --- Positionnement ----------------------------------------------------
-# box() : carte avec titre optionnel
-box = function(..., title = NULL)
-  div(class = "box", if (!is.null(title)) h3(title), ...)
+# box : titre, contenu défilant, hauteur relative (h), mode bord à bord (flush)
+box = function(..., title = NULL, h = 1, flush = FALSE, class = NULL,
+                content_class = NULL, pos = c("center", "left", "right")) {
+  pos = match.arg(pos)
+  div(class = paste(c("box", if (flush) "flush", class), collapse = " "),
+      style = paste0("flex-grow:", h),
+      if (!is.null(title)) h3(title),
+      div(class = paste(c("box-contenu", paste0("pos-", pos), content_class), collapse = " "), ...))
+}
 
-# col() : élément occupant n colonnes sur 12 ; row() : ligne de la grille
-col = function(..., w = 12) div(class = "col", style = paste0("grid-column: span ", w), ...)
-row = function(...) div(class = "row", ...)
+# col : n colonnes sur 12 ; les box empilées se partagent la hauteur selon leur h
+col = function(..., w = 12)
+  div(class = "col", style = paste0("grid-column: span ", w), ...)
+
+# row : ligne de la grille ; h = poids relatif de la hauteur dans l'onglet
+row = function(..., h = 1)
+  div(class = "row", style = paste0("flex-grow:", h), ...)
 
 # --- Onglets -----------------------------------------------------------
-make_tabs = function(tabs) {
+
+make_tabs = function(tabs, scroll = character()) {
   ids = paste0("tab-", seq_along(tabs))
   btns = Map(function(id, nm, i)
     tags$button(class = paste("tab-btn", if (i == 1) "active"), `data-target` = id, nm),
     ids, names(tabs), seq_along(tabs))
-  panels = Map(function(id, content, i)
-    div(id = id, class = paste("tab-panel", if (i == 1) "active"), content),
-    ids, tabs, seq_along(tabs))
+  panels <- Map(function(id, nm, content, i)
+    div(id = id,
+        class = paste(c("tab-panel", if (i == 1) "active",
+                        if (nm %in% scroll) "scroll"), collapse = " "),
+        content),
+    ids, names(tabs), tabs, seq_along(tabs))
   tagList(div(class = "tab-bar", unname(btns)), unname(panels))
 }
 
@@ -212,7 +352,6 @@ build_dashboard = function(tabs,
     tags$body(tags$header(h1(title)), make_tabs(tabs),
               tags$script(HTML(lire(js_file)))))
     dir.create(dirname(file), showWarnings = FALSE, recursive = TRUE)
-    save_html(page, file)
+    save_html(page, file, libdir = "lib")
     invisible(file)
 }
-

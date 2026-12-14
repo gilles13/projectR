@@ -13,6 +13,24 @@ nbind21 =
   left_join(y = co_reg, by = c("REGION" = "REG")) |> 
   relocate(LIBELLE, .after = REGION)
 
+# generate fake data
+# runif(10)
+set.seed(124)
+fake1 = sample(0:1000000, 17) / 1000000 * 100
+
+nbind21 = 
+    nbind21 |> 
+    mutate(fd1 = fake1)
+
+# --------------------------------------
+
+# filt02 = group_num(c(REGION=T, TYPL=F, CATL=T, STOCD=F))
+# cube_pind21 |> 
+#     filter(grouping == filt02) |> 
+#     filter(REGION == "93")
+
+# --------------------------------------
+
 # PLOG 21
 nblog21 =
   cube_plog21 |>
