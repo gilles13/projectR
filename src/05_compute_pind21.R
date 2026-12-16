@@ -1,9 +1,9 @@
 # 05_compute
 # ------------------------------------------------------------------------------
 
-dims = c("REGION", "TYPL", "CATL", "STOCD")
+dims = c("REGION", "TYPL", "CATL", "STOCD", "CMBL")
 
-sort(colnames(pind21))
+# sort(colnames(pind21))
 
 tbl_aggr_pind21 =
   pind21 |>

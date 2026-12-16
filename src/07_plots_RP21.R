@@ -30,7 +30,7 @@ glog01 =
            color = "white") +
   scale_x_continuous(expand = expansion(mult = c(0, .05)),
                      labels = function(x) format(x, big.mark = " ", scientific = FALSE)) +
-  labs(title = paste0("Logements par région"),
+  labs(title = paste0("Résidences principales par région"),
        x = "", y = "",
        subtitle = "au 31/12/2021",
        caption = paste0(

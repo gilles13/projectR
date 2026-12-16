@@ -13,7 +13,7 @@ params = list(
               dir_assets = "input/assets",
               dir_data = "~/data/insee",
               dir_geo = "~/data/ign",
-              region = "93"
+              region = "84"
 )
 
 dir.create(params$dir_out, recursive = T, showWarnings = F)

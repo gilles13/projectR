@@ -9,6 +9,11 @@ library("tidyr")
 library("flextable")
 library("htmltools")
 
+options(digits = 2)
+options(scipen = 999)
+options(pillar.sigfig = 3)
+options(pillar.max_dec_width = 30)
+
 pathProject = "~/Documents/wip/insee/rp"
 
 source(file = file.path(pathProject, "./src/00_functions.R"), encoding = "UTF-8")

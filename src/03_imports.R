@@ -45,11 +45,15 @@ params = append(params, list(departements = depetude,
 # DICO DES DONNEES
 
 ## RP
-varmod = read.csv2(file.path(params$dir_in, "varmod_indcvi_2021.csv"))
+varmodrpind = read.csv2(file.path(params$dir_in, "varmod_indcvi_2021.csv"))
+varmodrplog = read.csv2(file.path(params$dir_in, "varmod_logemt_2021.csv"))
+varrpind = split(varmodrpind[c("COD_MOD", "LIB_MOD")], varmodrpind$COD_VAR)
+varrplog = split(varmodrplog[c("COD_MOD", "LIB_MOD")], varmodrplog$COD_VAR)
+# varrplog[["ACHL"]]
+# varrpind[["REGION"]]
 
 ## EEC
 varmodeec = read.csv2(file.path(params$dir_in, "Varmod_EEC_2025.csv"))
-
 vareec = split(varmodeec[c("COD_MOD", "LIB_MOD")], varmodeec$COD_VAR)
 # vareec[["ANCCHOM"]]
 

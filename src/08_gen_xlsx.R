@@ -19,10 +19,13 @@ wb = openxlsx::loadWorkbook("input/modele.xlsx")
 # ------------------------------------------------------------------------------
 onglet = "Sheet1"
 
-openxlsx::writeData(wb, onglet, "Individus", colNames = F,
-                    startCol = "A", startRow = 1)
+openxlsx::writeFormula(wb, onglet, 
+                       x = sprintf('HYPERLINK("%s", "%s")', rmesoperationRP21, "Population 2021"),
+                       startCol = "A", startRow = 1)
+openxlsx::writeData(wb, onglet, rmesoperationRP21, colNames = F,
+                    startCol = "A", startRow = 2)
 openxlsx::writeData(wb, onglet, nbind21 |> tot(where = "row"),
-                    colNames = T, startCol = "A", startRow = 3)
+                    colNames = T, startCol = "A", startRow = 4)
 
 openxlsx::insertImage(
   wb,
@@ -44,8 +47,14 @@ onglet = "Sheet2"
 # openxlsx::addStyle(wb, onglet, style = format_int, rows = 0:nrow(tab1)+4, cols = 3:5, gridExpand = T)
 # openxlsx::addStyle(wb, onglet, style = format_red, red_rows, cols = 1:(ncol(tab1)-1), gridExpand = T, stack = T)
 
-openxlsx::writeData(wb, onglet, "Logements", colNames = F, startCol = "A", startRow = 1)
-openxlsx::writeData(wb, onglet, nblog21 |> tot(where = "row"), colNames = T, startCol = "A", startRow = 3)
+openxlsx::writeFormula(wb, onglet, 
+                       x = sprintf('HYPERLINK("%s", "%s")',
+                                   rmesoperationRP21,
+                                   "Résidences principales 2021"),
+                       startCol = "A", startRow = 1)
+openxlsx::writeData(wb, onglet, rmesoperationRP21, colNames = F, startCol = "A", startRow = 2)
+openxlsx::writeData(wb, onglet, nblog21 |> tot(where = "row"),
+                    colNames = T, startCol = "A", startRow = 4)
 
 openxlsx::insertImage(
   wb,
@@ -64,8 +73,10 @@ onglet = "Sheet3"
 
 openxlsx::writeData(wb, onglet, "Migrations résidentielles",
                     colNames = F, startCol = "A", startRow = 1)
+openxlsx::writeData(wb, onglet, migresmeta, colNames = F,
+                    startCol = "A", startRow = 2)
 openxlsx::writeData(wb, onglet, flux_geo |> select(1:3), colNames = T,
-                    startCol = "A", startRow = 3)
+                    startCol = "A", startRow = 4)
 
 openxlsx::insertImage(
   wb,
@@ -82,8 +93,9 @@ openxlsx::insertImage(
 # ------------------------------------------------------------------------------
 onglet = "Sheet4"
 
-openxlsx::writeData(wb, onglet, "Agents publics en 2023", colNames = F,
-                    startCol = "A", startRow = 1)
+openxlsx::writeFormula(wb, onglet, 
+                       x = sprintf('HYPERLINK("%s", "%s")', rmesoperationBTS23, "Agents de la FP en 2023"),
+                       startCol = "A", startRow = 1)
 openxlsx::writeData(wb, onglet, rmesoperationBTS23, colNames = F,
                     startCol = "A", startRow = 2)
 openxlsx::writeData(wb, onglet, nbap23 |> tot(), colNames = T,
@@ -99,7 +111,7 @@ openxlsx::writeFormula(wb, onglet,
                        startCol = "A", startRow = 1)
 openxlsx::writeData(wb, onglet, rmesoperationBTS23, colNames = F,
                     startCol = "A", startRow = 2)
-openxlsx::writeData(wb, onglet, nbap23csreg |> tot(), colNames = T,
+openxlsx::writeData(wb, onglet, nbap23cs |> tot(), colNames = T,
                     startCol = "A", startRow = 4)
 
 # ------------------------------------------------------------------------------
@@ -111,7 +123,7 @@ openxlsx::writeFormula(wb, onglet,
 openxlsx::writeData(wb, onglet, rmesoperationEEC25, colNames = F,
                     startCol = "A", startRow = 2)
 openxlsx::writeData(wb, onglet, eec25txchom, colNames = T,
-                    startCol = "A", startRow = 3)
+                    startCol = "A", startRow = 4)
 
 # ------------------------------------------------------------------------------
 # EXPORT

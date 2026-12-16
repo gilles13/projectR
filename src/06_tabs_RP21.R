@@ -2,7 +2,7 @@
 # ------------------------------------------------------------------------------
 
 # PIND 21
-filt01 = group_num(c(REGION=T, TYPL=F, CATL=F, STOCD=F))
+filt01 = group_num(c(REGION=T, TYPL=F, CATL=F, STOCD=F, CMBL=F))
 
 nbind21 =
   cube_pind21 |>
@@ -24,14 +24,9 @@ nbind21 =
 
 # --------------------------------------
 
-# filt02 = group_num(c(REGION=T, TYPL=F, CATL=T, STOCD=F))
-# cube_pind21 |> 
-#     filter(grouping == filt02) |> 
-#     filter(REGION == "93")
-
-# --------------------------------------
-
 # PLOG 21
+filt01 = group_num(c(DOM=F,FDP=F,REGION=T,DEPT=F,TYPL=F,STOCD=F))
+
 nblog21 =
   cube_plog21 |>
   filter(grouping == filt01) |>
@@ -40,6 +35,35 @@ nblog21 =
   arrange(desc(eff)) |> 
   left_join(y = co_reg, by = c("REGION" = "REG")) |> 
   relocate(LIBELLE, .after = REGION)
+
+
+# eff de résid ppales + tx france entière + france métro + fdp + reg
+filt00 = group_num(c(DOM=F,FDP=F,REGION=F,DEPT=F,TYPL=F,STOCD=F))
+filt01 = group_num(c(DOM=F,FDP=F,REGION=T,DEPT=F,TYPL=F,STOCD=F))
+filt02 = group_num(c(DOM=T,FPD=F,REGION=F,DEPT=F,TYPL=F,STOCD=F))
+filt03 = group_num(c(DOM=F,FPD=T,REGION=F,DEPT=F,TYPL=F,STOCD=F))
+tab02 =
+    cube_plog21 |> 
+    filter(grouping %in% c(filt03, filt02, filt01, filt00)) |> 
+    collect() |> 
+    left_join(y = varrpind[["REGION"]],
+              by = c("REGION" = "COD_MOD")) |> 
+    relocate(LIB_MOD, .after = REGION) |> 
+    select(DOM, FDP, REGION, LIB_MOD, eff, eff_fioul, starts_with("tx")) |> 
+    arrange(DOM, FDP, REGION)
+
+# eff de résid ppales + ... pour les départements de la région params$region
+filt04 = group_num(c(DOM=F,FPD=F,REGION=F,DEPT=T,TYPL=F,STOCD=F))
+
+tab03 =
+    cube_plog21 |> 
+    filter(grouping %in% c(filt04, filt01)) |> 
+    filter(DEPT %in% params$departements | 
+           is.na(DEPT)) |> 
+    filter(is.na(REGION) | REGION == params$region) |> 
+    collect() |> 
+    select(REGION, DEPT, eff, eff_fioul, starts_with("tx")) |> 
+    arrange(DEPT)
 
 # ------------------------------------------------------------------------------
 

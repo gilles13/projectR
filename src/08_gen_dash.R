@@ -1,6 +1,15 @@
 # 08_gen_dash
 # ------------------------------------------------------------------------------
 
+set_flextable_defaults(
+  nan_str = "NaN",
+#   na_str = "NA",
+  na_str = "",
+  decimal.mark = ".",
+  big.mark = " ",
+  digits = 1
+)
+
 ft_equipe =
     equipeproj |> 
     left_join(y = co_fonc, by = c("fonc" = "code")) |> 
@@ -20,6 +29,42 @@ ft_arbo =
     border_remove() |>
     colformat_int(j = "lignes", big.mark = " ") |>
     autofit()
+
+ft_tab02 =
+    tab02 |> 
+    filter(FDP != "0" | is.na(FDP)) |> 
+    flextable() |> 
+    fontsize(size = 8, part = "all") |>
+    autofit() |> 
+    bg(i = ~ REGION == params$region, bg = "#DCE6F1") |>
+    color(i = ~ REGION == params$region, color = "#003366") |>
+    bold(i = ~ REGION == params$region, bold = TRUE) |> 
+    add_footer_lines(
+    values = as_paragraph(
+      as_chunk("Source : "),
+      hyperlink_text(
+        x = "Insee, recensement de la population 2021",
+        url = rmesoperationRP21
+      )
+    )
+  )
+
+ft_tab03 =
+    tab03 |> 
+    flextable() |> 
+    fontsize(size = 8, part = "all") |>
+    autofit() |> 
+    set_caption(
+       paste0("Résidences principales par département de ",
+              params$libreg)
+       ) |> 
+    add_footer_lines(values = 
+                     c(
+                       "Champ : résidences principales",
+                       "Source : Insee, recensement de la population 2021."
+                       )) |> 
+    italic(italic = TRUE, part = "footer") |>
+    align(align = "left", part = "footer")
 
 racine = "https://www.insee.fr/fr/statistiques/"
 
@@ -74,7 +119,7 @@ tabs = list(
         col(box(title = "Avancement", jauge(72),
                 content_class = "avec-jauge"),
             w = 6)),
-    row(h = 4,
+    row(h = 8,
         col(box(title = "Équipe projet", ft_html(ft_equipe)), w = 6),
         col(box(title = "Journal", md_file("input/notes.txt")), w = 6))
   ),
@@ -93,7 +138,15 @@ tabs = list(
     box(image_emb("output/img/map_02.png", width = "60%"))
   ),
   col(w = 6,
-    box(image_emb("output/img/pind21_01.png", width = "80%"))
+    box(image_emb("output/img/plog21_01.png", width = "80%"))
+  )
+),
+  "Tabs" = row(
+  col(w = 6,
+    box(title = "Tab1", ft_html(ft_tab02))
+  ),
+  col(w = 6,
+    box(title = "Tab2", ft_html(ft_tab03))
   )
 ),
   "Biblio" = tagList(
