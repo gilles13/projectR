@@ -7,7 +7,13 @@ set_flextable_defaults(
   na_str = "",
   decimal.mark = ".",
   big.mark = " ",
-  digits = 1
+  digits = 1,
+  theme_fun = function(x) {
+    x |>
+      colformat_double() |> 
+      align_text_col(align = "left", header = TRUE) |>
+      align_nottext_col(align = "right", header = TRUE)
+  }
 )
 
 ft_systime =
@@ -24,13 +30,15 @@ ft_sysinfo =
              "system",
              "sysname",
              "release",
+             "r",
              "nodename",
              "login")) |> 
     with(setNames(valeur, variable)) |>
     as.list() |>
     as.data.frame(check.names = FALSE) |> 
-    select(sysname, system, release, nodename, login) |> 
+    select(sysname, system, release, r, nodename, login) |> 
     flextable() |> 
+    theme_vanilla() |>
     autofit()
 
 ft_equipe =
@@ -74,6 +82,8 @@ ft_tab02 =
 
 ft_tab03 =
     tab03 |> 
+    left_join(y = co_dept, by = c("DEPT" = "DEP")) |> 
+    relocate(LIBELLE, .after = DEPT) |> 
     flextable() |> 
     fontsize(size = 8, part = "all") |>
     autofit() |> 
@@ -196,14 +206,18 @@ tabs = list(
                 liens(list(
                            rmesserieRP,
                            rmesserieBTS,
+                           rmesserieEEC,
                            rmesoperationRP21,
                            rmesoperationBTS23,
+                           rmesoperationEEC25,
                            url_parquet_rpind21,
                            url_dico_bts23_pdf),
                       textes = c("RP",
                                  "BTS",
+                                 "EEC",
                                  "Opération RP21",
                                  "Opération BTS23",
+                                 "Opération EEC25",
                                  "Fichier parquet pind21",
                                  "Dico des variables BTS23"))),
             w = 6),
