@@ -165,6 +165,13 @@ header h1{margin:0;font-size:20px}
 .pg-dot{border-radius:50% !important;width:30px;height:30px;padding:0 !important}
 .pg-dot.active{background:var(--accent) !important;color:#fff;border-color:var(--accent)}
 
+/* ref box (biblio) */
+.ref-box{overflow:hidden}
+.ref-box h3{margin:0 0 6px 0}
+.ref-meta{flex:0 0 auto;color:#666;font-size:13px;margin-bottom:10px}
+.ref-abstract{flex:1 1 auto;min-height:0;overflow:auto;line-height:1.5;font-size:14px;
+              text-align:justify;padding-right:4px}
+
 /* Texte en colonnes (style journal) */
 .texte-colonnes{column-count:2;column-gap:32px}
 .texte-colonnes img,.texte-colonnes svg{break-inside:avoid;max-width:100%}

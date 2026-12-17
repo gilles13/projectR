@@ -77,6 +77,8 @@ gmigres =
 # gmigres
 
 ggsave(filename = file.path(params$dir_out_img, "mig_res21_01.png"),
+       width = 6,
+       height = 6,
        dpi = 300,
        plot = gmigres)
 

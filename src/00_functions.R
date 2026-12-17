@@ -2,22 +2,46 @@
 # ------------------------------------------------------------------------------
 
 # biblio
+`%||%` = function(a, b) if (is.null(a)) b else a
+
+nettoyer_tex = function(x) {
+  if (is.null(x)) return(NULL)
+  x = gsub("\\\\%", "%", x)
+  x = gsub("\\\\&", "&", x)
+  x = gsub("\\\\_", "_", x)
+  x = gsub("\\\\\\$", "$", x)
+  x = gsub("\\\\#", "#", x)
+  x = gsub("~", "\u00a0", x)
+  x = gsub("--", "\u2013", x)
+  x = gsub("\\\\(textit|emph|textbf)\\{([^}]*)\\}", "\\2", x)
+  x = gsub("[{}]", "", x)
+  x = gsub("\\s+", " ", x)
+  trimws(x)
+}
+
 lire_bib = function(path) {
   refs = bibtex::read.bib(path, encoding = "UTF-8")
   lapply(seq_along(refs), function(i) {
-    r = refs[i]
+    r = unclass(refs[i])[[1]]          # liste brute des champs de l'entrée i
+    # g()    : champ nettoyé (texte affiché)
+    # graw() : champ brut (pour url et doi)
+    g = function(champ) { v = r[[champ]]; if (is.null(v)) NULL else nettoyer_tex(as.character(v)) }
+    graw = function(champ) { v = r[[champ]]; if (is.null(v)) NULL else as.character(v) }
     list(
-      cle       = names(refs)[i],
-      author    = paste(format(r$author, include = c("given", "family")), collapse = " and "),
-      year      = r$year,
-      title     = r$title,
-      journal   = r$journal,
-      booktitle = r$booktitle,
-      publisher = r$publisher,
-      volume    = r$volume,
-      pages     = r$pages,
-      url       = r$url,
-      doi       = r$doi
+      cle         = names(refs)[i],
+      author      = paste(format(refs[i]$author, include = c("given", "family")),
+                          collapse = " and "),
+      year        = g("year"),
+      title       = g("title"),
+      journal     = g("journal"),
+      booktitle   = g("booktitle"),
+      publisher   = g("publisher"),
+      institution = g("institution"),
+      volume      = g("volume"),
+      pages       = g("pages"),
+      abstract    = g("abstract"),
+      url         = graw("url"),
+      doi         = graw("doi")
     )
   })
 }
@@ -34,22 +58,18 @@ formater_auteurs = function(a) {
 ref_html = function(r) {
   url = r$url
   if (is.null(url) && !is.null(r$doi))
-    url <- paste0("https://doi.org/", sub("^https?://(dx\\.)?doi\\.org/", "", r$doi))
-
+    url = paste0("https://doi.org/", sub("^https?://(dx\\.)?doi\\.org/", "", r$doi))
   titre = if (!is.null(url))
     tags$a(href = url, target = "_blank", rel = "noopener noreferrer", r$title) else r$title
-  support <- r$journal %||% r$booktitle %||% r$publisher %||% r$howpublished
-  details <- paste(c(support,
+  support = r$journal %||% r$booktitle %||% r$publisher %||% r$howpublished
+  details = paste(c(support,
                      if (!is.null(r$volume)) paste0("vol. ", r$volume),
                      if (!is.null(r$pages))  paste0("p. ", gsub("--", "–", r$pages))),
                    collapse = ", ")
-
   tags$li(id = r$cle,
           formater_auteurs(r$author), " (", r$year %||% "s.d.", "). ",
           titre, ". ", tags$em(details), ".")
 }
-
-`%||%` = function(a, b) if (is.null(a)) b else a
 
 bibliographie = function(path, trier = TRUE) {
   refs = lire_bib(path)
@@ -59,6 +79,31 @@ bibliographie = function(path, trier = TRUE) {
     refs = refs[ord]
   }
   tags$ol(class = "biblio", lapply(refs, ref_html))
+}
+
+# Une référence = une box (titre cliquable, auteurs, année, support, résumé)
+ref_box = function(r) {
+  url = (r$url %||% if (!is.null(r$doi))
+            paste0("https://doi.org/", sub("^https?://(dx\\.)?doi\\.org/", "", r$doi)))
+  titre = if (!is.null(url))
+    tags$a(href = url, target = "_blank", rel = "noopener noreferrer", r$title) else r$title
+  support = r$journal %||% r$booktitle %||% r$publisher %||% r$institution
+  div(class = "box ref-box", id = r$cle, style = "flex-grow:1",
+      h3(titre),
+      div(class = "ref-meta",
+          formater_auteurs(r$author), " (", r$year %||% "s.d.", ")",
+          if (!is.null(support)) tagList(" · ", tags$em(support))),
+      div(class = "ref-abstract",
+          if (!is.null(r$abstract)) r$abstract else em("Pas de résumé.")))
+}
+
+# Grille de boîtes : n références, ncol colonnes
+biblio_grid = function(path, n = 4, ncol = 2) {
+  refs   = head(lire_bib(path), n)
+  boxes  = lapply(refs, ref_box)
+  lignes = split(boxes, ceiling(seq_along(boxes) / ncol))
+  tagList(lapply(lignes, function(l)
+    do.call(row, c(lapply(l, function(b) col(b, w = 12 / ncol)), list(h = 1)))))
 }
 
 # ------------------------------------------------------------------------------

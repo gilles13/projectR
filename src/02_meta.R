@@ -1,8 +1,39 @@
 # 02_meta
 # ------------------------------------------------------------------------------
 
-# BIBLIO
-# mabiblio = lire_bib(file.path(params$dir_in, "biblio.bib"))
+# INFO SYS
+
+sysinfo = data.frame(
+  variable = names(Sys.info()),
+  valeur = unname(Sys.info())
+)
+
+s = sessionInfo()
+
+sessioninfo = data.frame(
+  variable = c("r", "plateform", "system", "locale"),
+  valeur = c(
+    s$R.version$version.string,
+    s$platform,
+    s$running,
+    s$locale
+  )
+)
+
+sysall = rbind(sysinfo, sessioninfo)
+
+systimeISO = format(Sys.time(), "%Y-%m-%d %H:%M:%S")
+systimeFR = format(Sys.time(), "%d %B %Y, %H:%M:%S")
+
+# pkgs = c(s$otherPkgs, s$loadedOnly)
+# packages = data.frame(
+#   package = names(pkgs),
+#   version = unname(sapply(pkgs, function(x) x$Version))
+# )
+
+# --------------------------------------
+
+# CODE
 
 fichiers = list.files(params$dir, full.names = T, recursive = T)
 fichiersR = fichiers[grepl("\\.(R|Rmd)$", fichiers)]
@@ -22,7 +53,7 @@ nblignesAll = sum(tabarchcode$lignes)
 
 # --------------------------------------
 
-# LINKS
+# INSEE SOURCES
 
 # RMES
 rmesserieRP = "https://www.insee.fr/fr/metadonnees/source/serie/s1321"

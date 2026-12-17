@@ -30,4 +30,7 @@ gbts01 =
           plot.background = element_rect(fill = 'white', colour = 'white')
     )
 
-ggsave(filename = file.path(params$dir_out_img, "bts23_01.png"), plot = gbts01)
+ggsave(filename = file.path(params$dir_out_img, "bts23_01.png"),
+       width = 6,
+       height = 6,
+       plot = gbts01)

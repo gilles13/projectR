@@ -42,8 +42,13 @@ telecharger = function(urls, dossier = "cache", max_active = 8) {
 }
 
 # ---------- 3. extraction depuis le cache ----------
-mois = "janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre"
 
+mois_fr = c("janvier","février","mars","avril","mai","juin","juillet",
+            "août","septembre","octobre","novembre","décembre")
+
+nettoyer = function(x) trimws(gsub("\\s+", " ", gsub("\u00a0", " ", x)))
+
+# --- extraire auteur ---
 extraire_auteurs = function(doc) {
   n = xml_find_all(doc, "//*[contains(normalize-space(.), 'Publication rédigée par')
                           and not(.//*[contains(normalize-space(.), 'Publication rédigée par')])]")
@@ -67,10 +72,49 @@ extraire_auteurs = function(doc) {
   NA_character_
 }
 
+# --- date complète (ISO) ---
+extraire_date = function(txt) {
+  p = regexpr("Paru le", txt)
+  if (p > 0) {
+    s = substr(txt, p, p + 80)
+    d = regmatches(s, regexpr("[0-9]{2}/[0-9]{2}/[0-9]{4}", s))
+    if (length(d) == 1) return(format(as.Date(d, format = "%d/%m/%Y"), "%Y-%m-%d"))
+  }
+  # repli : "Juin 2023" (en-tête) -> 1er du mois
+  m = regmatches(txt, regexpr(paste0("(", paste(mois_fr, collapse = "|"), ")\\s+(19|20)[0-9]{2}"),
+                              txt, ignore.case = TRUE))
+  if (length(m) == 1) {
+    mm = match(tolower(sub("\\s.*$", "", m)), mois_fr)
+    aa = sub("^.*\\s", "", m)
+    return(sprintf("%s-%02d-01", aa, mm))
+  }
+  NA_character_
+}
+
+# --- résumé / chapo ---
+extraire_resume = function(doc) {
+  meta = xml_attr(xml_find_first(doc, "//meta[@name='description']"), "content")
+  meta = if (is.na(meta)) NA_character_ else nettoyer(meta)
+
+  # paragraphes situés entre le <h1> et le bloc "Paru le"
+  ps = xml_find_all(doc, "//h1/following::p[following::*[contains(text(), 'Paru le')]]")
+  paras = vapply(ps, function(p) nettoyer(xml_text(p)), character(1))
+  paras = paras[nchar(paras) > 40 & !(grepl("\\(Insee\\)", paras) & nchar(paras) < 150)]
+  chapo = if (length(paras) > 0) paste(paras, collapse = " ") else NA_character_
+
+  list(resume_court = meta, resume = chapo)
+}
+
+# --- région : on retire "Insee Analyses", "Insee Flash", etc. ---
+extraire_region = function(collection) {
+  if (is.na(collection)) return(NA_character_)
+  r = sub("^Insee\\s+(Analyses|Flash|Dossier|Résultats|Focus|Première|Références)\\s*", "", collection)
+  if (identical(r, collection) || nchar(trimws(r)) == 0) NA_character_ else trimws(r)
+}
+
 parse_fichier = function(chemin) {
   doc = read_html(chemin, encoding = "UTF-8")
-  # titre
-  t = trimws(gsub("\\s+", " ", xml_text(xml_find_first(doc, "//title"))))
+  t = nettoyer(xml_text(xml_find_first(doc, "//title")))
   parts = strsplit(t, " - ", fixed = TRUE)[[1]]
   numero = NA_character_
   if (length(parts) >= 3) {
@@ -81,36 +125,34 @@ parse_fichier = function(chemin) {
     collection = NA_character_
     etude = t
   }
-  txt = gsub("\\s+", " ", gsub("\u00a0", " ", xml_text(xml_find_first(doc, "//body"))))
-  # repli : "n° 85" / "N°8" / "No 85" dans l'en-tête de la page
+  txt = nettoyer(xml_text(xml_find_first(doc, "//body")))
   if (is.na(numero) || !grepl("^[0-9]+$", numero)) {
     m = regmatches(txt, regexpr("(n°|N°|No|Nº)\\s*[0-9]+", txt))
     numero = if (length(m) == 1) sub("^\\D+", "", m) else NA_character_
   }
-  # sigle : initiales de "Insee Analyses" -> IA, "Insee Flash" -> IF, etc.
   sigle = NA_character_
   if (!is.na(collection)) {
     mots = strsplit(collection, " ")[[1]]
     sigle = toupper(paste(substr(mots[1:min(2, length(mots))], 1, 1), collapse = ""))
   }
-  ref = if (!is.na(sigle) && !is.na(numero)) paste(sigle, numero) else NA_character_
-  # année : "Paru le jj/mm/aaaa", sinon "<mois> aaaa" de l'en-tête
-  annee = NA_character_
-  p = regexpr("Paru le", txt)
-  if (p > 0) {
-    s = substr(txt, p, p + 80)
-    d = regmatches(s, regexpr("[0-9]{2}/[0-9]{2}/[0-9]{4}", s))
-    if (length(d) == 1) annee = substr(d, 7, 10)
-  }
-  if (is.na(annee)) {
-    m = regmatches(txt, regexpr(paste0("(", mois, ")\\s+(19|20)[0-9]{2}"), txt, ignore.case = TRUE))
-    if (length(m) == 1) annee = sub("^.*\\s", "", m)
-  }
-  data.frame(id = sub("\\.html$", "", basename(chemin)),
-             collection = collection, annee = annee,
-             numero = numero, ref = ref,
-             auteurs = extraire_auteurs(doc), etude = etude,
-             stringsAsFactors = FALSE)
+  date = extraire_date(txt)
+  res = extraire_resume(doc)
+  mk = xml_attr(xml_find_first(doc, "//meta[@name='keywords']"), "content")
+  data.frame(
+    id = sub("\\.html$", "", basename(chemin)),
+    collection = collection,
+    region = extraire_region(collection),
+    numero = numero,
+    ref = if (!is.na(sigle) && !is.na(numero)) paste(sigle, numero) else NA_character_,
+    date = date,
+    annee = substr(date, 1, 4),
+    auteurs = extraire_auteurs(doc),
+    etude = etude,
+    resume_court = res$resume_court,
+    resume = res$resume,
+    mots_cles = if (is.na(mk)) NA_character_ else nettoyer(mk),
+    stringsAsFactors = FALSE
+  )
 }
 
 # ---------- 4. exécution ----------
@@ -119,7 +161,7 @@ parse_fichier = function(chemin) {
 # col 112 : insee flash paca
 # col 85 : insee dossier paca
 # col 116 : insee premiere
-# urls = unique(unlist(lapply(c("31", "112", "85"), liste_collection)))
+urls = unique(unlist(lapply(c("31", "112", "85"), liste_collection)))
 urls = unique(unlist(lapply(c("116"), liste_collection)))
 chemins = telecharger(urls, max_active = 8)
 
@@ -129,25 +171,23 @@ res = lapply(chemins, function(f) {
   })
 })
 
-# publipaca = do.call(rbind, res)
-publiinseeprem = do.call(rbind, res)
+publipaca = do.call(rbind, res)
+# publiinseeprem = do.call(rbind, res)
 
 # table(publipaca$annee, useNA = "ifany")
 table(publiinseeprem$annee, useNA = "ifany")
 
-# publipaca |> 
 publiinseeprem |> 
     dplyr::as_tibble() |> 
     dplyr::arrange(desc(annee), desc(numero)) |> 
     tidyr::separate(ref, into = c("coll", "num"), sep = " ") |> 
     dplyr::select(-num) |> 
-    print(n = 50)
-
-# publipaca |> 
-publiinseeprem |> 
-    dplyr::as_tibble() |> 
-    dplyr::arrange(desc(annee), desc(numero)) |> 
-    tidyr::separate(ref, into = c("coll", "num"), sep = " ") |> 
-    dplyr::select(-num) |> 
-#     write.csv2(file.path(params$dir_out, "publipaca.csv"), row.names = F)
     write.csv2(file.path(params$dir_out, "publiinseeprem.csv"), row.names = F)
+
+publipaca |> 
+    dplyr::as_tibble() |> 
+    dplyr::arrange(desc(annee), desc(numero)) |> 
+    tidyr::separate(ref, into = c("coll", "num"), sep = " ") |> 
+    dplyr::select(-num) |> 
+    write.csv2(file.path(params$dir_out, "publipaca.csv"), row.names = F)
+

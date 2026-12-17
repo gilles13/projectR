@@ -46,7 +46,10 @@ glog01 =
 
 # glog01
 
-ggsave(filename = file.path(params$dir_out_img, "plog21_01.png"), plot = glog01)
+ggsave(filename = file.path(params$dir_out_img, "plog21_01.png"),
+#        width = 9,
+#        height = 6,
+       plot = glog01)
 
 # ------------------------------------------------------------------------------
 
@@ -95,7 +98,10 @@ gind01 =
 
 # gind01
 
-ggsave(filename = file.path(params$dir_out_img, "pind21_01.png"), plot = gind01)
+ggsave(filename = file.path(params$dir_out_img, "pind21_01.png"),
+#        width = 9,
+#        height = 6,
+       plot = gind01)
 
 # ------------------------------------------------------------------------------
 # ------------------------------------------------------------------------------
@@ -136,6 +142,8 @@ gmap01 =
 # gmap01
 
 ggsave(filename = file.path(params$dir_out_img, "map_01.png"),
+       width = 6,
+       height = 6,
        plot = gmap01)
 
 gmap02 =
@@ -166,4 +174,6 @@ gmap02 =
 # gmap02
 
 ggsave(filename = file.path(params$dir_out_img, "map_02.png"),
+       width = 6,
+       height = 6,
        plot = gmap02)

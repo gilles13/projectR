@@ -31,4 +31,7 @@ geec01 =
     plot.background = element_rect(fill = 'white', colour = 'white')
 )
 
-ggsave(filename = file.path(params$dir_out_img, "eec25_01.png"), plot = geec01)
+ggsave(filename = file.path(params$dir_out_img, "eec25_01.png"),
+       width = 6,
+       height = 6,
+       plot = geec01)

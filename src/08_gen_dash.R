@@ -10,6 +10,29 @@ set_flextable_defaults(
   digits = 1
 )
 
+ft_systime =
+    systimeFR |> 
+    as.data.frame() |> 
+    flextable() |> 
+    delete_part(part = "header") |> 
+    autofit()
+
+ft_sysinfo =
+    sysall |> 
+    filter(variable %in% 
+           c(
+             "system",
+             "sysname",
+             "release",
+             "nodename",
+             "login")) |> 
+    with(setNames(valeur, variable)) |>
+    as.list() |>
+    as.data.frame(check.names = FALSE) |> 
+    select(sysname, system, release, nodename, login) |> 
+    flextable() |> 
+    autofit()
+
 ft_equipe =
     equipeproj |> 
     left_join(y = co_fonc, by = c("fonc" = "code")) |> 
@@ -123,25 +146,25 @@ tabs = list(
         col(box(title = "Équipe projet", ft_html(ft_equipe)), w = 6),
         col(box(title = "Journal", md_file("input/notes.txt")), w = 6))
   ),
-  "Définitions" = row(
-      col(w = 12,
-          box(md_file("input/definitions.md"))
-          )
-),
+#   "Définitions" = row(
+#       col(w = 12,
+#           box(md_file("input/definitions.md"))
+#           )
+# ),
   "Figures" = row(
   col(w = 3,
-    box(image_emb("output/img/bts23_01.png", width = "60%")),
-    box(image_emb("output/img/eec25_01.png", width = "60%"))
+    box(image_emb("output/img/bts23_01.png", width = "80%")),
+    box(image_emb("output/img/eec25_01.png", width = "80%"))
   ),
   col(w = 3,
-    box(image_emb("output/img/map_01.png", width = "60%")),
-    box(image_emb("output/img/map_02.png", width = "60%"))
+    box(image_emb("output/img/map_01.png", width = "80%")),
+    box(image_emb("output/img/map_02.png", width = "80%"))
   ),
   col(w = 6,
     box(image_emb("output/img/plog21_01.png", width = "80%"))
   )
 ),
-  "Tabs" = row(
+  "Tableaux" = row(
   col(w = 6,
     box(title = "Tab1", ft_html(ft_tab02))
   ),
@@ -149,27 +172,42 @@ tabs = list(
     box(title = "Tab2", ft_html(ft_tab03))
   )
 ),
-  "Biblio" = tagList(
-    row(h = 1,
-        col(box(title = "PESP", bibliographie("input/biblio.bib")), w = 12)),
+  "Bibliographie" = biblio_grid("input/biblio2.bib", n = 4, ncol = 2),
+  "Références" = tagList(
+#     row(h = 1,
+#         col(box(title = "PESP", bibliographie("input/biblio.bib")), w = 12)),
     row(h = 4,
         col(box(title = "Autres ressources", dt_publi, w = 12)))
     ),
+  ##############
+  # METADONNEES
+  ##############
   "Meta" = tagList(
+    # LIGNE 1
     row(h = 1,
-        col(box(title = "Date", sortie_print(Sys.time())),
+        col(box(title = "Date MAJ", ft_html(ft_systime)),
             w = 6),
-        col(box(title = "Sources", 
-                liens(list(rmesserieRP, rmesoperationRP21, url_parquet_rpind21,
-                           rmesserieBTS, rmesoperationBTS23, url_dico_bts23_pdf),
-                      textes = c("Série RP", "Opération RP21", "Fichier parquet",
-                                 "Série BTS", "Opération BTS23", "Dico des variables"))),
-            w = 6)),
+        col(box(title = "Session", ft_html(ft_sysinfo)),
+            w = 6)
+        ),
+    # LIGNE 2
     row(h = 4,
-#         col(box(title = "Session", sortie_print(sessionInfo())),
-        col(box(title = "Session", sortie_print(Sys.info())),
+        col(box(title = "Sources", 
+                liens(list(
+                           rmesserieRP,
+                           rmesserieBTS,
+                           rmesoperationRP21,
+                           rmesoperationBTS23,
+                           url_parquet_rpind21,
+                           url_dico_bts23_pdf),
+                      textes = c("RP",
+                                 "BTS",
+                                 "Opération RP21",
+                                 "Opération BTS23",
+                                 "Fichier parquet pind21",
+                                 "Dico des variables BTS23"))),
             w = 6),
-        col(box(title = "Fichiers", ft_html(ft_arbo)),
+        col(box(title = "Code", ft_html(ft_arbo)),
             w = 6)
     )
   )

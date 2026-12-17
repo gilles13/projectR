@@ -14,7 +14,7 @@ options(scipen = 999)
 options(pillar.sigfig = 3)
 options(pillar.max_dec_width = 30)
 
-pathProject = "~/Documents/wip/insee/rp"
+pathProject = "~/Documents/wip/insee/etude"
 
 source(file = file.path(pathProject, "./src/00_functions.R"), encoding = "UTF-8")
 source(file = file.path(pathProject, "./src/01_params.R"), encoding = "UTF-8")
@@ -45,4 +45,5 @@ source(file = file.path(pathProject, "./src/08_gen_diapo.R"), encoding = "UTF-8"
 # GITHUB DEPLOY
 dir.create("docs", showWarnings = FALSE)
 file.copy("output/docs/index.html", "docs/index.html", overwrite = TRUE)
+file.copy("output/lib", "docs", recursive = TRUE, overwrite = TRUE)
 file.create("docs/.nojekyll")   # évite le traitement Jekyll
