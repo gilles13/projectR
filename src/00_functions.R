@@ -220,6 +220,12 @@ md_file = function(path) {
   tags$pre(txt)
 }
 
+md_colonnes = function(path, n = 3, gap = "32px", regle = TRUE) {
+  div(class = paste(c("md-colonnes", if (regle) "avec-regle"), collapse = " "),
+      style = paste0("column-count:", n, ";column-gap:", gap, ";"),
+      md_file(path))
+}
+
 ft_html = function(ft) htmltools_value(ft)
 
 # Graphique (base R ou ggplot) -> <img> en base64
@@ -340,7 +346,8 @@ tab_2col = function(kpis_g, bloc_g, kpi_d, bloc_d,
 
 # KPI avec icône : label, valeur, détail optionnel
 kpi_icone = function(label, value, icone, color = "#28a745",
-                      detail = NULL, detail_color = color)
+                      detail = NULL, detail_color = color, url = NULL) {
+  cliquable(
   div(class = "kpi kpi-icone", style = paste0("border-left:6px solid ", color),
       div(class = "kpi-texte",
           div(class = "kpi-label", label),
@@ -348,13 +355,20 @@ kpi_icone = function(label, value, icone, color = "#28a745",
           if (!is.null(detail))
             div(class = "kpi-detail",
                 style = paste0("color:", detail_color), detail)),
-      div(class = "kpi-icone-img", style = paste0("color:", color), icone))
+      div(class = "kpi-icone-img", style = paste0("color:", color), icone)),
+  url
+  )
+}
 
 
 # --- Widgets -----------------------------------------------------------
-kpi = function(label, value, color = "#2c7be5")
+kpi = function(label, value, color = "#2c7be5", url = NULL) {
+  cliquable(
   div(class = "kpi", style = paste0("border-left:6px solid ", color),
       div(class = "kpi-label", label), div(class = "kpi-value", value))
+  )
+
+}
 
 jauge = function(valeur, max = 100, color = "#2c7be5") {
   pct = round(100 * valeur / max)
@@ -363,15 +377,27 @@ jauge = function(valeur, max = 100, color = "#2c7be5") {
           style = sprintf("width:%d%%;background:%s", pct, color), paste0(pct, " %")))
 }
 
+# --- Enveloppe cliquable -----------------------------------------------
+# Enveloppe un élément dans un lien couvrant toute la carte
+cliquable = function(x, url = NULL, nouvel_onglet = TRUE) {
+  if (is.null(url) || is.na(url) || url == "") return(x)
+  tags$a(href = url, class = "kpi-lien",
+         target = if (nouvel_onglet) "_blank",
+         rel = if (nouvel_onglet) "noopener noreferrer",
+         x)
+}
+
 # --- Positionnement ----------------------------------------------------
 # box : titre, contenu défilant, hauteur relative (h), mode bord à bord (flush)
 box = function(..., title = NULL, h = 1, flush = FALSE, class = NULL,
-                content_class = NULL, pos = c("center", "left", "right")) {
+                content_class = NULL, pos = c("center", "left", "right"), 
+                url = NULL) {
   pos = match.arg(pos)
-  div(class = paste(c("box", if (flush) "flush", class), collapse = " "),
+  b = div(class = paste(c("box", if (flush) "flush", class), collapse = " "),
       style = paste0("flex-grow:", h),
       if (!is.null(title)) h3(title),
       div(class = paste(c("box-contenu", paste0("pos-", pos), content_class), collapse = " "), ...))
+  cliquable(b, url)
 }
 
 # col : n colonnes sur 12 ; les box empilées se partagent la hauteur selon leur h

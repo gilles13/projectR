@@ -153,7 +153,8 @@ tabs = list(
                 color = "#ECF00C",
                 detail = "secrétariat général pour l'administration",
                 detail_color = "#000000",
-                icone_fichier("input/assets/icones/handshake.svg")
+                icone_fichier("input/assets/icones/handshake.svg"),
+                url = "https://www.defense.gouv.fr/sga"
                 ),
       kpi_icone("Réf doc",
                 "Dossier 0123",
@@ -167,7 +168,8 @@ tabs = list(
                 icone_fichier("input/assets/icones/network.svg"),
                 color = "#F527DA",
                 detail = "serveur-007AXC",
-                detail_color = "#F527DA"
+                detail_color = "#F527DA",
+                url = "https://datalab.sspcloud.fr/"
                 ),
       kpi_icone("Habilitation",
                 "Secret défense",
@@ -181,7 +183,8 @@ tabs = list(
                 icone_fichier("input/assets/icones/github.svg"),
                 color = "#268378",
                 detail = "github.com",
-                detail_color = "#268378"
+                detail_color = "#268378",
+                url = "https://github.com/gilles13/projectR"
                 ),
       kpi_icone("Nb de ligne de code",
                 nblignesAll,
@@ -226,6 +229,10 @@ tabs = list(
     box(title = "Tab2", ft_html(ft_tab03))
   )
 ),
+  "Texte" = row(
+  col(w = 12,
+      box(title = "Texte", md_colonnes("input/texte.md", n = 4)))
+  ),
   "Bibliographie" = biblio_grid("input/biblio2.bib", n = 4, ncol = 2),
   "Références" = tagList(
 #     row(h = 1,
@@ -272,6 +279,6 @@ tabs = list(
 )
 
 build_dashboard(tabs, 
-                css = "input/css2.css",
+                css = "input/css1.css",
                 file.path(params$dir_out_docs, "index.html"))
 browseURL(file.path(params$dir_out_docs, "index.html"))

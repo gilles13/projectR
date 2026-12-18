@@ -8,4 +8,6 @@
 *.tar.gz
 *.Rcheck/
 /output/
+/input/assets/icones
+/input/assets/logos
 /cache/
