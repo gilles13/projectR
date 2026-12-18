@@ -45,5 +45,5 @@ source(file = file.path(pathProject, "./src/08_gen_diapo.R"), encoding = "UTF-8"
 # GITHUB DEPLOY
 dir.create("docs", showWarnings = FALSE)
 file.copy("output/docs/index.html", "docs/index.html", overwrite = TRUE)
-file.copy("output/lib", "docs", recursive = TRUE, overwrite = TRUE)
+file.copy("output/docs/lib", "docs", recursive = TRUE, overwrite = TRUE)
 file.create("docs/.nojekyll")   # évite le traitement Jekyll

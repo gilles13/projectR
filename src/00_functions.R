@@ -316,14 +316,27 @@ icone_fichier = function(path, taille = "44px") {
            style = paste0("width:", taille, ";height:", taille, ";object-fit:contain;"))
 }
 
-# Icône billet de banque (SVG en ligne, prend la couleur du texte)
-icone_billet = HTML('
-<svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor"
-     stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-  <rect x="2" y="6" width="20" height="12" rx="2"/>
-  <circle cx="12" cy="12" r="2.5"/>
-  <path d="M6 10v.01M18 14v.01"/>
-</svg>')
+# Répartit une liste de KPI en lignes de ncol éléments
+kpi_lignes = function(kpis, ncol = 3) {
+  groupes = split(kpis, ceiling(seq_along(kpis) / ncol))
+  unname(lapply(groupes, function(g)
+    do.call(row, c(lapply(g, function(k) col(k, w = 12 / ncol)),
+                   list(h = 1)))))
+}
+
+tab_2col = function(kpis_g, bloc_g, kpi_d, bloc_d,
+                    w = c(8, 4),          # largeurs des 2 colonnes (sur 12)
+                    ncol = 3,             # KPI par ligne, colonne de gauche
+                    h_g = c(1, 3),        # hauteurs relatives, colonne de gauche
+                    h_d = c(1, 5)) {      # hauteurs relatives, colonne de droite
+  row(h = 1,
+    col(w = w[1],
+      row(h = h_g[1], do.call(col, c(kpi_lignes(kpis_g, ncol), list(w = 12)))),
+      row(h = h_g[2], col(bloc_g, w = 12))),
+    col(w = w[2],
+      row(h = h_d[1], col(kpi_d, w = 12)),
+      row(h = h_d[2], col(bloc_d, w = 12))))
+}
 
 # KPI avec icône : label, valeur, détail optionnel
 kpi_icone = function(label, value, icone, color = "#28a745",

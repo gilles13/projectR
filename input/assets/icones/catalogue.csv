@@ -1,0 +1,501 @@
+"nom";"categorie";"mots_cles";"octets";"fichier";"disponible"
+"folder";"Fichiers et dossiers";"dossier";342;"/tmp/icones/lucide-0.468.0/folder.svg";TRUE
+"folder-open";"Fichiers et dossiers";"dossier ouvert";401;"/tmp/icones/lucide-0.468.0/folder-open.svg";TRUE
+"folder-plus";"Fichiers et dossiers";"nouveau dossier";389;"/tmp/icones/lucide-0.468.0/folder-plus.svg";TRUE
+"folder-search";"Fichiers et dossiers";"dossier recherche";396;"/tmp/icones/lucide-0.468.0/folder-search.svg";TRUE
+"folder-tree";"Fichiers et dossiers";"arborescence";549;"/tmp/icones/lucide-0.468.0/folder-tree.svg";TRUE
+"folder-check";"Fichiers et dossiers";"dossier validé";371;"/tmp/icones/lucide-0.468.0/folder-check.svg";TRUE
+"folder-x";"Fichiers et dossiers";"dossier supprimé";401;"/tmp/icones/lucide-0.468.0/folder-x.svg";TRUE
+"folder-lock";"Fichiers et dossiers";"dossier verrouillé";423;"/tmp/icones/lucide-0.468.0/folder-lock.svg";TRUE
+"folder-input";"Fichiers et dossiers";"import dossier";396;"/tmp/icones/lucide-0.468.0/folder-input.svg";TRUE
+"folder-output";"Fichiers et dossiers";"export dossier";397;"/tmp/icones/lucide-0.468.0/folder-output.svg";TRUE
+"folder-archive";"Fichiers et dossiers";"dossier archive";436;"/tmp/icones/lucide-0.468.0/folder-archive.svg";TRUE
+"file";"Fichiers et dossiers";"fichier";321;"/tmp/icones/lucide-0.468.0/file.svg";TRUE
+"files";"Fichiers et dossiers";"fichiers multiples";375;"/tmp/icones/lucide-0.468.0/files.svg";TRUE
+"file-text";"Fichiers et dossiers";"document texte pdf doc odt";392;"/tmp/icones/lucide-0.468.0/file-text.svg";TRUE
+"file-code";"Fichiers et dossiers";"fichier code script latex markdown";392;"/tmp/icones/lucide-0.468.0/file-code.svg";TRUE
+"file-type";"Fichiers et dossiers";"typographie";397;"/tmp/icones/lucide-0.468.0/file-type.svg";TRUE
+"file-spreadsheet";"Fichiers et dossiers";"tableur excel csv xlsx ods";415;"/tmp/icones/lucide-0.468.0/file-spreadsheet.svg";TRUE
+"file-archive";"Fichiers et dossiers";"archive zip";442;"/tmp/icones/lucide-0.468.0/file-archive.svg";TRUE
+"file-image";"Fichiers et dossiers";"fichier image";419;"/tmp/icones/lucide-0.468.0/file-image.svg";TRUE
+"file-audio";"Fichiers et dossiers";"fichier audio";415;"/tmp/icones/lucide-0.468.0/file-audio.svg";TRUE
+"file-video";"Fichiers et dossiers";"fichier vidéo";355;"/tmp/icones/lucide-0.468.0/file-video.svg";TRUE
+"file-json";"Fichiers et dossiers";"fichier json";487;"/tmp/icones/lucide-0.468.0/file-json.svg";TRUE
+"file-check";"Fichiers et dossiers";"document validé";350;"/tmp/icones/lucide-0.468.0/file-check.svg";TRUE
+"file-plus";"Fichiers et dossiers";"nouveau fichier";369;"/tmp/icones/lucide-0.468.0/file-plus.svg";TRUE
+"file-search";"Fichiers et dossiers";"rechercher document";395;"/tmp/icones/lucide-0.468.0/file-search.svg";TRUE
+"file-down";"Fichiers et dossiers";"télécharger fichier";375;"/tmp/icones/lucide-0.468.0/file-down.svg";TRUE
+"file-up";"Fichiers et dossiers";"envoyer fichier";375;"/tmp/icones/lucide-0.468.0/file-up.svg";TRUE
+"file-lock";"Fichiers et dossiers";"fichier sécurisé";375;"/tmp/icones/lucide-0.468.0/file-lock.svg";TRUE
+"file-question";"Fichiers et dossiers";"document question";359;"/tmp/icones/lucide-0.468.0/file-question.svg";TRUE
+"file-warning";"Fichiers et dossiers";"document avertissement";331;"/tmp/icones/lucide-0.468.0/file-warning.svg";TRUE
+"file-pen";"Fichiers et dossiers";"modifier fichier";458;"/tmp/icones/lucide-0.468.0/file-pen.svg";TRUE
+"file-x";"Fichiers et dossiers";"supprimer fichier";380;"/tmp/icones/lucide-0.468.0/file-x.svg";TRUE
+"file-box";"Fichiers et dossiers";"boîte fichier";541;"/tmp/icones/lucide-0.468.0/file-box.svg";TRUE
+"file-cog";"Fichiers et dossiers";"paramètres fichier";614;"/tmp/icones/lucide-0.468.0/file-cog.svg";TRUE
+"file-digit";"Fichiers et dossiers";"fichier numérique";412;"/tmp/icones/lucide-0.468.0/file-digit.svg";TRUE
+"file-chart-column";"Fichiers et dossiers";"document graphique";395;"/tmp/icones/lucide-0.468.0/file-chart-column.svg";TRUE
+"file-scan";"Fichiers et dossiers";"numériser document";455;"/tmp/icones/lucide-0.468.0/file-scan.svg";TRUE
+"file-stack";"Fichiers et dossiers";"pile documents";448;"/tmp/icones/lucide-0.468.0/file-stack.svg";TRUE
+"archive";"Fichiers et dossiers";"archiver";340;"/tmp/icones/lucide-0.468.0/archive.svg";TRUE
+"paperclip";"Fichiers et dossiers";"pièce jointe";398;"/tmp/icones/lucide-0.468.0/paperclip.svg";TRUE
+"database";"Données et statistiques";"base de données bdd sql duckdb postgresql sqlite";329;"/tmp/icones/lucide-0.468.0/database.svg";TRUE
+"database-backup";"Données et statistiques";"sauvegarde base de données";473;"/tmp/icones/lucide-0.468.0/database-backup.svg";TRUE
+"database-zap";"Données et statistiques";"traitement base de données";396;"/tmp/icones/lucide-0.468.0/database-zap.svg";TRUE
+"table";"Données et statistiques";"tableau données";332;"/tmp/icones/lucide-0.468.0/table.svg";TRUE
+"table-2";"Données et statistiques";"tableau cellules";329;"/tmp/icones/lucide-0.468.0/table-2.svg";TRUE
+"table-properties";"Données et statistiques";"propriétés tableau";332;"/tmp/icones/lucide-0.468.0/table-properties.svg";TRUE
+"rows-3";"Données et statistiques";"lignes tableau";308;"/tmp/icones/lucide-0.468.0/rows-3.svg";TRUE
+"columns-3";"Données et statistiques";"colonnes tableau";308;"/tmp/icones/lucide-0.468.0/columns-3.svg";TRUE
+"grid-3x3";"Données et statistiques";"grille matrice";355;"/tmp/icones/lucide-0.468.0/grid-3x3.svg";TRUE
+"chart-bar";"Données et statistiques";"graphique barres horizontal";317;"/tmp/icones/lucide-0.468.0/chart-bar.svg";TRUE
+"chart-column";"Données et statistiques";"graphique barres vertical histogramme";320;"/tmp/icones/lucide-0.468.0/chart-column.svg";TRUE
+"chart-column-stacked";"Données et statistiques";"barres empilées";400;"/tmp/icones/lucide-0.468.0/chart-column-stacked.svg";TRUE
+"chart-bar-stacked";"Données et statistiques";"barres horizontales empilées";399;"/tmp/icones/lucide-0.468.0/chart-bar-stacked.svg";TRUE
+"chart-line";"Données et statistiques";"courbe série temporelle";281;"/tmp/icones/lucide-0.468.0/chart-line.svg";TRUE
+"chart-pie";"Données et statistiques";"diagramme secteurs camembert";371;"/tmp/icones/lucide-0.468.0/chart-pie.svg";TRUE
+"chart-scatter";"Données et statistiques";"nuage de points";544;"/tmp/icones/lucide-0.468.0/chart-scatter.svg";TRUE
+"chart-area";"Données et statistiques";"graphique aire";412;"/tmp/icones/lucide-0.468.0/chart-area.svg";TRUE
+"chart-no-axes-combined";"Données et statistiques";"graphique combiné";413;"/tmp/icones/lucide-0.468.0/chart-no-axes-combined.svg";TRUE
+"chart-no-axes-column";"Données et statistiques";"diagramme bâtons";334;"/tmp/icones/lucide-0.468.0/chart-no-axes-column.svg";TRUE
+"chart-no-axes-column-increasing";"Données et statistiques";"barres croissantes";334;"/tmp/icones/lucide-0.468.0/chart-no-axes-column-increasing.svg";TRUE
+"chart-gantt";"Données et statistiques";"planning gantt";318;"/tmp/icones/lucide-0.468.0/chart-gantt.svg";TRUE
+"chart-network";"Données et statistiques";"graphe réseau";464;"/tmp/icones/lucide-0.468.0/chart-network.svg";TRUE
+"chart-spline";"Données et statistiques";"courbe lissée";312;"/tmp/icones/lucide-0.468.0/chart-spline.svg";TRUE
+"chart-candlestick";"Données et statistiques";"chandeliers bourse";443;"/tmp/icones/lucide-0.468.0/chart-candlestick.svg";TRUE
+"chart-column-increasing";"Données et statistiques";"croissance graphique";320;"/tmp/icones/lucide-0.468.0/chart-column-increasing.svg";TRUE
+"chart-bar-increasing";"Données et statistiques";"barres croissance";317;"/tmp/icones/lucide-0.468.0/chart-bar-increasing.svg";TRUE
+"chart-no-axes-gantt";"Données et statistiques";"planning";278;"/tmp/icones/lucide-0.468.0/chart-no-axes-gantt.svg";TRUE
+"chart-no-axes-column-decreasing";"Données et statistiques";"baisse barres";281;"/tmp/icones/lucide-0.468.0/chart-no-axes-column-decreasing.svg";TRUE
+"trending-up";"Données et statistiques";"hausse tendance";301;"/tmp/icones/lucide-0.468.0/trending-up.svg";TRUE
+"trending-down";"Données et statistiques";"baisse tendance";302;"/tmp/icones/lucide-0.468.0/trending-down.svg";TRUE
+"filter";"Données et statistiques";"filtre";275;"/tmp/icones/lucide-0.468.0/filter.svg";TRUE
+"list-filter";"Données et statistiques";"filtrer liste";279;"/tmp/icones/lucide-0.468.0/list-filter.svg";TRUE
+"list-ordered";"Données et statistiques";"classement liste ordonnée";375;"/tmp/icones/lucide-0.468.0/list-ordered.svg";TRUE
+"list-tree";"Données et statistiques";"liste hiérarchique";358;"/tmp/icones/lucide-0.468.0/list-tree.svg";TRUE
+"arrow-down-up";"Données et statistiques";"tri ascendant descendant";313;"/tmp/icones/lucide-0.468.0/arrow-down-up.svg";TRUE
+"euro";"Économie et finance";"euro monnaie devise €";350;"/tmp/icones/lucide-0.468.0/euro.svg";TRUE
+"dollar-sign";"Économie et finance";"dollar monnaie devise $";315;"/tmp/icones/lucide-0.468.0/dollar-sign.svg";TRUE
+"pound-sterling";"Économie et finance";"livre sterling";321;"/tmp/icones/lucide-0.468.0/pound-sterling.svg";TRUE
+"japanese-yen";"Économie et finance";"yen";304;"/tmp/icones/lucide-0.468.0/japanese-yen.svg";TRUE
+"indian-rupee";"Économie et finance";"roupie";347;"/tmp/icones/lucide-0.468.0/indian-rupee.svg";TRUE
+"swiss-franc";"Économie et finance";"franc suisse";282;"/tmp/icones/lucide-0.468.0/swiss-franc.svg";TRUE
+"currency";"Économie et finance";"devise monnaie";407;"/tmp/icones/lucide-0.468.0/currency.svg";TRUE
+"bitcoin";"Économie et finance";"bitcoin cryptomonnaie";452;"/tmp/icones/lucide-0.468.0/bitcoin.svg";TRUE
+"banknote";"Économie et finance";"billet banque";331;"/tmp/icones/lucide-0.468.0/banknote.svg";TRUE
+"coins";"Économie et finance";"pièces monnaie";355;"/tmp/icones/lucide-0.468.0/coins.svg";TRUE
+"wallet";"Économie et finance";"portefeuille";387;"/tmp/icones/lucide-0.468.0/wallet.svg";TRUE
+"wallet-cards";"Économie et finance";"cartes portefeuille";410;"/tmp/icones/lucide-0.468.0/wallet-cards.svg";TRUE
+"credit-card";"Économie et finance";"carte bancaire";303;"/tmp/icones/lucide-0.468.0/credit-card.svg";TRUE
+"landmark";"Économie et finance";"banque institution monument";457;"/tmp/icones/lucide-0.468.0/landmark.svg";TRUE
+"receipt";"Économie et finance";"ticket facture";379;"/tmp/icones/lucide-0.468.0/receipt.svg";TRUE
+"receipt-text";"Économie et finance";"reçu facture";366;"/tmp/icones/lucide-0.468.0/receipt-text.svg";TRUE
+"receipt-euro";"Économie et finance";"facture euro";357;"/tmp/icones/lucide-0.468.0/receipt-euro.svg";TRUE
+"badge-cent";"Économie et finance";"centime monnaie";445;"/tmp/icones/lucide-0.468.0/badge-cent.svg";TRUE
+"hand-coins";"Économie et finance";"paiement argent";473;"/tmp/icones/lucide-0.468.0/hand-coins.svg";TRUE
+"handshake";"Économie et finance";"accord contrat partenariat";505;"/tmp/icones/lucide-0.468.0/handshake.svg";TRUE
+"piggy-bank";"Économie et finance";"épargne tirelire";405;"/tmp/icones/lucide-0.468.0/piggy-bank.svg";TRUE
+"percent";"Économie et finance";"pourcentage taux";329;"/tmp/icones/lucide-0.468.0/percent.svg";TRUE
+"badge-percent";"Économie et finance";"remise réduction";458;"/tmp/icones/lucide-0.468.0/badge-percent.svg";TRUE
+"calculator";"Économie et finance";"calculatrice";523;"/tmp/icones/lucide-0.468.0/calculator.svg";TRUE
+"shopping-cart";"Économie et finance";"panier achat";373;"/tmp/icones/lucide-0.468.0/shopping-cart.svg";TRUE
+"shopping-bag";"Économie et finance";"sac achat";333;"/tmp/icones/lucide-0.468.0/shopping-bag.svg";TRUE
+"store";"Économie et finance";"commerce magasin";708;"/tmp/icones/lucide-0.468.0/store.svg";TRUE
+"briefcase";"Économie et finance";"travail emploi";319;"/tmp/icones/lucide-0.468.0/briefcase.svg";TRUE
+"briefcase-business";"Économie et finance";"activité professionnelle";388;"/tmp/icones/lucide-0.468.0/briefcase-business.svg";TRUE
+"gem";"Économie et finance";"valeur diamant";308;"/tmp/icones/lucide-0.468.0/gem.svg";TRUE
+"ticket";"Économie et finance";"billet entrée";396;"/tmp/icones/lucide-0.468.0/ticket.svg";TRUE
+"circle-percent";"Économie et finance";"taux pourcentage";319;"/tmp/icones/lucide-0.468.0/circle-percent.svg";TRUE
+"badge-euro";"Économie et finance";"badge euro";445;"/tmp/icones/lucide-0.468.0/badge-euro.svg";TRUE
+"badge-dollar-sign";"Économie et finance";"badge dollar";463;"/tmp/icones/lucide-0.468.0/badge-dollar-sign.svg";TRUE
+"circle-dollar-sign";"Économie et finance";"dollar cercle";324;"/tmp/icones/lucide-0.468.0/circle-dollar-sign.svg";TRUE
+"search";"Actions et édition";"loupe recherche";273;"/tmp/icones/lucide-0.468.0/search.svg";TRUE
+"download";"Actions et édition";"télécharger";348;"/tmp/icones/lucide-0.468.0/download.svg";TRUE
+"upload";"Actions et édition";"téléverser";345;"/tmp/icones/lucide-0.468.0/upload.svg";TRUE
+"save";"Actions et édition";"enregistrer";417;"/tmp/icones/lucide-0.468.0/save.svg";TRUE
+"save-all";"Actions et édition";"tout enregistrer";474;"/tmp/icones/lucide-0.468.0/save-all.svg";TRUE
+"printer";"Actions et édition";"imprimer";406;"/tmp/icones/lucide-0.468.0/printer.svg";TRUE
+"copy";"Actions et édition";"copier";339;"/tmp/icones/lucide-0.468.0/copy.svg";TRUE
+"clipboard";"Actions et édition";"presse papiers";354;"/tmp/icones/lucide-0.468.0/clipboard.svg";TRUE
+"clipboard-list";"Actions et édition";"liste tâches";452;"/tmp/icones/lucide-0.468.0/clipboard-list.svg";TRUE
+"clipboard-check";"Actions et édition";"liste validée";383;"/tmp/icones/lucide-0.468.0/clipboard-check.svg";TRUE
+"clipboard-copy";"Actions et édition";"copier presse papiers";433;"/tmp/icones/lucide-0.468.0/clipboard-copy.svg";TRUE
+"clipboard-paste";"Actions et édition";"coller";425;"/tmp/icones/lucide-0.468.0/clipboard-paste.svg";TRUE
+"pencil";"Actions et édition";"crayon modifier";377;"/tmp/icones/lucide-0.468.0/pencil.svg";TRUE
+"pen";"Actions et édition";"stylo";352;"/tmp/icones/lucide-0.468.0/pen.svg";TRUE
+"eraser";"Actions et édition";"gomme";357;"/tmp/icones/lucide-0.468.0/eraser.svg";TRUE
+"trash-2";"Actions et édition";"corbeille supprimer";420;"/tmp/icones/lucide-0.468.0/trash-2.svg";TRUE
+"refresh-cw";"Actions et édition";"actualiser";392;"/tmp/icones/lucide-0.468.0/refresh-cw.svg";TRUE
+"undo";"Actions et édition";"annuler";289;"/tmp/icones/lucide-0.468.0/undo.svg";TRUE
+"redo";"Actions et édition";"rétablir";291;"/tmp/icones/lucide-0.468.0/redo.svg";TRUE
+"scissors";"Actions et édition";"ciseaux couper";371;"/tmp/icones/lucide-0.468.0/scissors.svg";TRUE
+"plus";"Actions et édition";"ajouter";256;"/tmp/icones/lucide-0.468.0/plus.svg";TRUE
+"minus";"Actions et édition";"retirer";232;"/tmp/icones/lucide-0.468.0/minus.svg";TRUE
+"replace";"Actions et édition";"remplacer";468;"/tmp/icones/lucide-0.468.0/replace.svg";TRUE
+"check";"Actions et édition";"valider";239;"/tmp/icones/lucide-0.468.0/check.svg";TRUE
+"check-check";"Actions et édition";"double validation";275;"/tmp/icones/lucide-0.468.0/check-check.svg";TRUE
+"x";"Actions et édition";"fermer";260;"/tmp/icones/lucide-0.468.0/x.svg";TRUE
+"circle-plus";"Actions et édition";"ajout";290;"/tmp/icones/lucide-0.468.0/circle-plus.svg";TRUE
+"circle-minus";"Actions et édition";"retrait";267;"/tmp/icones/lucide-0.468.0/circle-minus.svg";TRUE
+"square-pen";"Actions et édition";"éditer";417;"/tmp/icones/lucide-0.468.0/square-pen.svg";TRUE
+"move";"Actions et édition";"déplacer";371;"/tmp/icones/lucide-0.468.0/move.svg";TRUE
+"move-horizontal";"Actions et édition";"déplacer horizontal";289;"/tmp/icones/lucide-0.468.0/move-horizontal.svg";TRUE
+"move-vertical";"Actions et édition";"déplacer vertical";289;"/tmp/icones/lucide-0.468.0/move-vertical.svg";TRUE
+"arrow-up-narrow-wide";"Actions et édition";"tri croissant";332;"/tmp/icones/lucide-0.468.0/arrow-up-narrow-wide.svg";TRUE
+"arrow-down-wide-narrow";"Actions et édition";"tri décroissant";331;"/tmp/icones/lucide-0.468.0/arrow-down-wide-narrow.svg";TRUE
+"text-cursor";"Actions et édition";"curseur texte";343;"/tmp/icones/lucide-0.468.0/text-cursor.svg";TRUE
+"type";"Actions et édition";"texte police";334;"/tmp/icones/lucide-0.468.0/type.svg";TRUE
+"bold";"Actions et édition";"gras";293;"/tmp/icones/lucide-0.468.0/bold.svg";TRUE
+"italic";"Actions et édition";"italique";332;"/tmp/icones/lucide-0.468.0/italic.svg";TRUE
+"underline";"Actions et édition";"souligné";289;"/tmp/icones/lucide-0.468.0/underline.svg";TRUE
+"strikethrough";"Actions et édition";"barré";328;"/tmp/icones/lucide-0.468.0/strikethrough.svg";TRUE
+"house";"Navigation et interface";"accueil maison";391;"/tmp/icones/lucide-0.468.0/house.svg";TRUE
+"menu";"Navigation et interface";"menu";332;"/tmp/icones/lucide-0.468.0/menu.svg";TRUE
+"arrow-up";"Navigation et interface";"haut";261;"/tmp/icones/lucide-0.468.0/arrow-up.svg";TRUE
+"arrow-down";"Navigation et interface";"bas";262;"/tmp/icones/lucide-0.468.0/arrow-down.svg";TRUE
+"arrow-left";"Navigation et interface";"gauche";262;"/tmp/icones/lucide-0.468.0/arrow-left.svg";TRUE
+"arrow-right";"Navigation et interface";"droite";261;"/tmp/icones/lucide-0.468.0/arrow-right.svg";TRUE
+"arrow-up-right";"Navigation et interface";"diagonale";260;"/tmp/icones/lucide-0.468.0/arrow-up-right.svg";TRUE
+"arrow-down-left";"Navigation et interface";"diagonale";260;"/tmp/icones/lucide-0.468.0/arrow-down-left.svg";TRUE
+"chevron-up";"Navigation et interface";"chevron haut";238;"/tmp/icones/lucide-0.468.0/chevron-up.svg";TRUE
+"chevron-down";"Navigation et interface";"chevron bas";236;"/tmp/icones/lucide-0.468.0/chevron-down.svg";TRUE
+"chevron-left";"Navigation et interface";"chevron gauche";238;"/tmp/icones/lucide-0.468.0/chevron-left.svg";TRUE
+"chevron-right";"Navigation et interface";"chevron droite";237;"/tmp/icones/lucide-0.468.0/chevron-right.svg";TRUE
+"chevrons-up";"Navigation et interface";"double chevron haut";268;"/tmp/icones/lucide-0.468.0/chevrons-up.svg";TRUE
+"chevrons-down";"Navigation et interface";"double chevron bas";265;"/tmp/icones/lucide-0.468.0/chevrons-down.svg";TRUE
+"chevrons-left";"Navigation et interface";"double chevron gauche";268;"/tmp/icones/lucide-0.468.0/chevrons-left.svg";TRUE
+"chevrons-right";"Navigation et interface";"double chevron droite";267;"/tmp/icones/lucide-0.468.0/chevrons-right.svg";TRUE
+"external-link";"Navigation et interface";"lien externe";332;"/tmp/icones/lucide-0.468.0/external-link.svg";TRUE
+"link";"Navigation et interface";"lien hypertexte";359;"/tmp/icones/lucide-0.468.0/link.svg";TRUE
+"unlink";"Navigation et interface";"délier";577;"/tmp/icones/lucide-0.468.0/unlink.svg";TRUE
+"maximize";"Navigation et interface";"agrandir";366;"/tmp/icones/lucide-0.468.0/maximize.svg";TRUE
+"minimize";"Navigation et interface";"réduire";366;"/tmp/icones/lucide-0.468.0/minimize.svg";TRUE
+"maximize-2";"Navigation et interface";"plein écran";370;"/tmp/icones/lucide-0.468.0/maximize-2.svg";TRUE
+"minimize-2";"Navigation et interface";"réduire écran";374;"/tmp/icones/lucide-0.468.0/minimize-2.svg";TRUE
+"zoom-in";"Navigation et interface";"zoom avant";376;"/tmp/icones/lucide-0.468.0/zoom-in.svg";TRUE
+"zoom-out";"Navigation et interface";"zoom arrière";334;"/tmp/icones/lucide-0.468.0/zoom-out.svg";TRUE
+"panel-left";"Navigation et interface";"panneau gauche";284;"/tmp/icones/lucide-0.468.0/panel-left.svg";TRUE
+"panel-right";"Navigation et interface";"panneau droite";285;"/tmp/icones/lucide-0.468.0/panel-right.svg";TRUE
+"panel-top";"Navigation et interface";"panneau haut";284;"/tmp/icones/lucide-0.468.0/panel-top.svg";TRUE
+"panel-bottom";"Navigation et interface";"panneau bas";285;"/tmp/icones/lucide-0.468.0/panel-bottom.svg";TRUE
+"layout-grid";"Navigation et interface";"disposition grille";416;"/tmp/icones/lucide-0.468.0/layout-grid.svg";TRUE
+"layout-list";"Navigation et interface";"disposition liste";405;"/tmp/icones/lucide-0.468.0/layout-list.svg";TRUE
+"layout-dashboard";"Navigation et interface";"tableau de bord";416;"/tmp/icones/lucide-0.468.0/layout-dashboard.svg";TRUE
+"list";"Navigation et interface";"liste";353;"/tmp/icones/lucide-0.468.0/list.svg";TRUE
+"list-checks";"Navigation et interface";"liste vérification";336;"/tmp/icones/lucide-0.468.0/list-checks.svg";TRUE
+"ellipsis";"Navigation et interface";"options horizontales";312;"/tmp/icones/lucide-0.468.0/ellipsis.svg";TRUE
+"ellipsis-vertical";"Navigation et interface";"options verticales";312;"/tmp/icones/lucide-0.468.0/ellipsis-vertical.svg";TRUE
+"mouse-pointer";"Navigation et interface";"pointeur";400;"/tmp/icones/lucide-0.468.0/mouse-pointer.svg";TRUE
+"mouse-pointer-click";"Navigation et interface";"cliquer";463;"/tmp/icones/lucide-0.468.0/mouse-pointer-click.svg";TRUE
+"circle-arrow-left";"Navigation et interface";"retour";297;"/tmp/icones/lucide-0.468.0/circle-arrow-left.svg";TRUE
+"circle-arrow-right";"Navigation et interface";"suivant";297;"/tmp/icones/lucide-0.468.0/circle-arrow-right.svg";TRUE
+"image";"Audio vidéo et images";"image";358;"/tmp/icones/lucide-0.468.0/image.svg";TRUE
+"images";"Audio vidéo et images";"galerie images";399;"/tmp/icones/lucide-0.468.0/images.svg";TRUE
+"camera";"Audio vidéo et images";"appareil photo";349;"/tmp/icones/lucide-0.468.0/camera.svg";TRUE
+"camera-off";"Audio vidéo et images";"photo désactivée";404;"/tmp/icones/lucide-0.468.0/camera-off.svg";TRUE
+"video";"Audio vidéo et images";"vidéo";350;"/tmp/icones/lucide-0.468.0/video.svg";TRUE
+"video-off";"Audio vidéo et images";"vidéo désactivée";386;"/tmp/icones/lucide-0.468.0/video-off.svg";TRUE
+"music";"Audio vidéo et images";"musique";308;"/tmp/icones/lucide-0.468.0/music.svg";TRUE
+"music-2";"Audio vidéo et images";"note musicale";270;"/tmp/icones/lucide-0.468.0/music-2.svg";TRUE
+"music-3";"Audio vidéo et images";"note musique";267;"/tmp/icones/lucide-0.468.0/music-3.svg";TRUE
+"music-4";"Audio vidéo et images";"notes musique";333;"/tmp/icones/lucide-0.468.0/music-4.svg";TRUE
+"headphones";"Audio vidéo et images";"casque écouteurs";347;"/tmp/icones/lucide-0.468.0/headphones.svg";TRUE
+"mic";"Audio vidéo et images";"microphone";361;"/tmp/icones/lucide-0.468.0/mic.svg";TRUE
+"mic-off";"Audio vidéo et images";"micro coupé";471;"/tmp/icones/lucide-0.468.0/mic-off.svg";TRUE
+"volume-2";"Audio vidéo et images";"volume son";476;"/tmp/icones/lucide-0.468.0/volume-2.svg";TRUE
+"volume-x";"Audio vidéo et images";"son coupé";476;"/tmp/icones/lucide-0.468.0/volume-x.svg";TRUE
+"volume-1";"Audio vidéo et images";"volume faible";427;"/tmp/icones/lucide-0.468.0/volume-1.svg";TRUE
+"volume";"Audio vidéo et images";"volume";392;"/tmp/icones/lucide-0.468.0/volume.svg";TRUE
+"play";"Audio vidéo et images";"lecture";250;"/tmp/icones/lucide-0.468.0/play.svg";TRUE
+"pause";"Audio vidéo et images";"pause";313;"/tmp/icones/lucide-0.468.0/pause.svg";TRUE
+"square";"Audio vidéo et images";"arrêt lecture carré";261;"/tmp/icones/lucide-0.468.0/square.svg";TRUE
+"film";"Audio vidéo et images";"film cinéma";432;"/tmp/icones/lucide-0.468.0/film.svg";TRUE
+"skip-forward";"Audio vidéo et images";"suivant piste";292;"/tmp/icones/lucide-0.468.0/skip-forward.svg";TRUE
+"skip-back";"Audio vidéo et images";"précédent piste";293;"/tmp/icones/lucide-0.468.0/skip-back.svg";TRUE
+"repeat";"Audio vidéo et images";"répéter";347;"/tmp/icones/lucide-0.468.0/repeat.svg";TRUE
+"shuffle";"Audio vidéo et images";"aléatoire";444;"/tmp/icones/lucide-0.468.0/shuffle.svg";TRUE
+"radio";"Audio vidéo et images";"radio";432;"/tmp/icones/lucide-0.468.0/radio.svg";TRUE
+"monitor-play";"Audio vidéo et images";"écran vidéo";425;"/tmp/icones/lucide-0.468.0/monitor-play.svg";TRUE
+"audio-lines";"Audio vidéo et images";"ondes audio";349;"/tmp/icones/lucide-0.468.0/audio-lines.svg";TRUE
+"audio-waveform";"Audio vidéo et images";"signal audio";326;"/tmp/icones/lucide-0.468.0/audio-waveform.svg";TRUE
+"speaker";"Audio vidéo et images";"haut parleur";347;"/tmp/icones/lucide-0.468.0/speaker.svg";TRUE
+"disc";"Audio vidéo et images";"disque";279;"/tmp/icones/lucide-0.468.0/disc.svg";TRUE
+"clapperboard";"Audio vidéo et images";"cinéma clap";415;"/tmp/icones/lucide-0.468.0/clapperboard.svg";TRUE
+"crop";"Audio vidéo et images";"recadrer image";288;"/tmp/icones/lucide-0.468.0/crop.svg";TRUE
+"scan-line";"Audio vidéo et images";"ligne numérisation";390;"/tmp/icones/lucide-0.468.0/scan-line.svg";TRUE
+"palette";"Audio vidéo et images";"palette couleurs";676;"/tmp/icones/lucide-0.468.0/palette.svg";TRUE
+"terminal";"Informatique et programmation";"terminal shell";290;"/tmp/icones/lucide-0.468.0/terminal.svg";TRUE
+"code";"Informatique et programmation";"code source";287;"/tmp/icones/lucide-0.468.0/code.svg";TRUE
+"code-xml";"Informatique et programmation";"xml html";294;"/tmp/icones/lucide-0.468.0/code-xml.svg";TRUE
+"braces";"Informatique et programmation";"accolades";380;"/tmp/icones/lucide-0.468.0/braces.svg";TRUE
+"brackets";"Informatique et programmation";"crochets";264;"/tmp/icones/lucide-0.468.0/brackets.svg";TRUE
+"bug";"Informatique et programmation";"bogue erreur";653;"/tmp/icones/lucide-0.468.0/bug.svg";TRUE
+"cpu";"Informatique et programmation";"processeur";496;"/tmp/icones/lucide-0.468.0/cpu.svg";TRUE
+"memory-stick";"Informatique et programmation";"mémoire vive ram";532;"/tmp/icones/lucide-0.468.0/memory-stick.svg";TRUE
+"hard-drive";"Informatique et programmation";"disque dur";462;"/tmp/icones/lucide-0.468.0/hard-drive.svg";TRUE
+"server";"Informatique et programmation";"serveur";413;"/tmp/icones/lucide-0.468.0/server.svg";TRUE
+"monitor";"Informatique et programmation";"écran";346;"/tmp/icones/lucide-0.468.0/monitor.svg";TRUE
+"laptop";"Informatique et programmation";"ordinateur portable";332;"/tmp/icones/lucide-0.468.0/laptop.svg";TRUE
+"smartphone";"Informatique et programmation";"téléphone mobile";294;"/tmp/icones/lucide-0.468.0/smartphone.svg";TRUE
+"keyboard";"Informatique et programmation";"clavier";461;"/tmp/icones/lucide-0.468.0/keyboard.svg";TRUE
+"mouse";"Informatique et programmation";"souris";284;"/tmp/icones/lucide-0.468.0/mouse.svg";TRUE
+"usb";"Informatique et programmation";"usb";440;"/tmp/icones/lucide-0.468.0/usb.svg";TRUE
+"wifi";"Informatique et programmation";"wifi réseau sans fil";357;"/tmp/icones/lucide-0.468.0/wifi.svg";TRUE
+"wifi-off";"Informatique et programmation";"wifi déconnecté";494;"/tmp/icones/lucide-0.468.0/wifi-off.svg";TRUE
+"network";"Informatique et programmation";"réseau";445;"/tmp/icones/lucide-0.468.0/network.svg";TRUE
+"git-branch";"Informatique et programmation";"branche git";351;"/tmp/icones/lucide-0.468.0/git-branch.svg";TRUE
+"git-commit-horizontal";"Informatique et programmation";"commit git";327;"/tmp/icones/lucide-0.468.0/git-commit-horizontal.svg";TRUE
+"git-merge";"Informatique et programmation";"fusion git";313;"/tmp/icones/lucide-0.468.0/git-merge.svg";TRUE
+"git-pull-request";"Informatique et programmation";"requête git";355;"/tmp/icones/lucide-0.468.0/git-pull-request.svg";TRUE
+"binary";"Informatique et programmation";"binaire";409;"/tmp/icones/lucide-0.468.0/binary.svg";TRUE
+"webhook";"Informatique et programmation";"webhook api";439;"/tmp/icones/lucide-0.468.0/webhook.svg";TRUE
+"plug";"Informatique et programmation";"prise connexion";335;"/tmp/icones/lucide-0.468.0/plug.svg";TRUE
+"plug-zap";"Informatique et programmation";"alimentation connexion";413;"/tmp/icones/lucide-0.468.0/plug-zap.svg";TRUE
+"cloud-download";"Informatique et programmation";"téléchargement nuage";341;"/tmp/icones/lucide-0.468.0/cloud-download.svg";TRUE
+"cloud-upload";"Informatique et programmation";"envoi nuage";333;"/tmp/icones/lucide-0.468.0/cloud-upload.svg";TRUE
+"cloud-off";"Informatique et programmation";"hors ligne";388;"/tmp/icones/lucide-0.468.0/cloud-off.svg";TRUE
+"screen-share";"Informatique et programmation";"partage écran";379;"/tmp/icones/lucide-0.468.0/screen-share.svg";TRUE
+"router";"Informatique et programmation";"routeur";428;"/tmp/icones/lucide-0.468.0/router.svg";TRUE
+"ethernet-port";"Informatique et programmation";"ethernet";396;"/tmp/icones/lucide-0.468.0/ethernet-port.svg";TRUE
+"cable";"Informatique et programmation";"câble";491;"/tmp/icones/lucide-0.468.0/cable.svg";TRUE
+"computer";"Informatique et programmation";"ordinateur";360;"/tmp/icones/lucide-0.468.0/computer.svg";TRUE
+"tablet";"Informatique et programmation";"tablette";314;"/tmp/icones/lucide-0.468.0/tablet.svg";TRUE
+"monitor-cog";"Informatique et programmation";"configuration écran";605;"/tmp/icones/lucide-0.468.0/monitor-cog.svg";TRUE
+"command";"Informatique et programmation";"commande";295;"/tmp/icones/lucide-0.468.0/command.svg";TRUE
+"component";"Informatique et programmation";"composant";763;"/tmp/icones/lucide-0.468.0/component.svg";TRUE
+"workflow";"Informatique et programmation";"processus flux travail";351;"/tmp/icones/lucide-0.468.0/workflow.svg";TRUE
+"info";"Information et sécurité";"information";294;"/tmp/icones/lucide-0.468.0/info.svg";TRUE
+"circle-help";"Information et sécurité";"aide question";322;"/tmp/icones/lucide-0.468.0/circle-help.svg";TRUE
+"triangle-alert";"Information et sécurité";"avertissement danger";345;"/tmp/icones/lucide-0.468.0/triangle-alert.svg";TRUE
+"circle-alert";"Information et sécurité";"alerte";332;"/tmp/icones/lucide-0.468.0/circle-alert.svg";TRUE
+"circle-check";"Information et sécurité";"validation";273;"/tmp/icones/lucide-0.468.0/circle-check.svg";TRUE
+"circle-x";"Information et sécurité";"erreur fermeture";293;"/tmp/icones/lucide-0.468.0/circle-x.svg";TRUE
+"shield";"Information et sécurité";"bouclier protection";386;"/tmp/icones/lucide-0.468.0/shield.svg";TRUE
+"shield-check";"Information et sécurité";"sécurité vérifiée";415;"/tmp/icones/lucide-0.468.0/shield-check.svg";TRUE
+"shield-alert";"Information et sécurité";"alerte sécurité";435;"/tmp/icones/lucide-0.468.0/shield-alert.svg";TRUE
+"lock";"Information et sécurité";"verrou cadenas";309;"/tmp/icones/lucide-0.468.0/lock.svg";TRUE
+"lock-open";"Information et sécurité";"déverrouillé";308;"/tmp/icones/lucide-0.468.0/lock-open.svg";TRUE
+"key";"Information et sécurité";"clé";355;"/tmp/icones/lucide-0.468.0/key.svg";TRUE
+"key-round";"Information et sécurité";"clé accès";453;"/tmp/icones/lucide-0.468.0/key-round.svg";TRUE
+"eye";"Information et sécurité";"visible oeil";360;"/tmp/icones/lucide-0.468.0/eye.svg";TRUE
+"eye-off";"Information et sécurité";"masquer";504;"/tmp/icones/lucide-0.468.0/eye-off.svg";TRUE
+"settings";"Information et sécurité";"paramètres réglages";824;"/tmp/icones/lucide-0.468.0/settings.svg";TRUE
+"sliders-horizontal";"Information et sécurité";"réglages curseurs";583;"/tmp/icones/lucide-0.468.0/sliders-horizontal.svg";TRUE
+"sliders-vertical";"Information et sécurité";"réglages verticaux";583;"/tmp/icones/lucide-0.468.0/sliders-vertical.svg";TRUE
+"bell";"Information et sécurité";"notification cloche";393;"/tmp/icones/lucide-0.468.0/bell.svg";TRUE
+"bell-off";"Information et sécurité";"notification désactivée";438;"/tmp/icones/lucide-0.468.0/bell-off.svg";TRUE
+"flag";"Information et sécurité";"drapeau";322;"/tmp/icones/lucide-0.468.0/flag.svg";TRUE
+"bookmark";"Information et sécurité";"signet";275;"/tmp/icones/lucide-0.468.0/bookmark.svg";TRUE
+"tag";"Information et sécurité";"étiquette";430;"/tmp/icones/lucide-0.468.0/tag.svg";TRUE
+"ban";"Information et sécurité";"interdiction";278;"/tmp/icones/lucide-0.468.0/ban.svg";TRUE
+"fingerprint";"Information et sécurité";"empreinte digitale";608;"/tmp/icones/lucide-0.468.0/fingerprint.svg";TRUE
+"scan-face";"Information et sécurité";"reconnaissance faciale";454;"/tmp/icones/lucide-0.468.0/scan-face.svg";TRUE
+"shield-x";"Information et sécurité";"protection erreur";443;"/tmp/icones/lucide-0.468.0/shield-x.svg";TRUE
+"badge-check";"Information et sécurité";"certifié";412;"/tmp/icones/lucide-0.468.0/badge-check.svg";TRUE
+"circle-user";"Information et sécurité";"compte utilisateur";343;"/tmp/icones/lucide-0.468.0/circle-user.svg";TRUE
+"siren";"Information et sécurité";"alarme";495;"/tmp/icones/lucide-0.468.0/siren.svg";TRUE
+"book";"Sciences et mathématiques";"livre";310;"/tmp/icones/lucide-0.468.0/book.svg";TRUE
+"book-open";"Sciences et mathématiques";"livre ouvert manuel";378;"/tmp/icones/lucide-0.468.0/book-open.svg";TRUE
+"library";"Sciences et mathématiques";"bibliothèque";304;"/tmp/icones/lucide-0.468.0/library.svg";TRUE
+"graduation-cap";"Sciences et mathématiques";"diplôme";412;"/tmp/icones/lucide-0.468.0/graduation-cap.svg";TRUE
+"school";"Sciences et mathématiques";"école";503;"/tmp/icones/lucide-0.468.0/school.svg";TRUE
+"notebook";"Sciences et mathématiques";"cahier";376;"/tmp/icones/lucide-0.468.0/notebook.svg";TRUE
+"notebook-pen";"Sciences et mathématiques";"cahier notes";519;"/tmp/icones/lucide-0.468.0/notebook-pen.svg";TRUE
+"pen-tool";"Sciences et mathématiques";"plume dessin";544;"/tmp/icones/lucide-0.468.0/pen-tool.svg";TRUE
+"ruler";"Sciences et mathématiques";"règle mesure";461;"/tmp/icones/lucide-0.468.0/ruler.svg";TRUE
+"compass";"Sciences et mathématiques";"boussole";351;"/tmp/icones/lucide-0.468.0/compass.svg";TRUE
+"drafting-compass";"Sciences et mathématiques";"compas";390;"/tmp/icones/lucide-0.468.0/drafting-compass.svg";TRUE
+"triangle";"Sciences et mathématiques";"triangle";291;"/tmp/icones/lucide-0.468.0/triangle.svg";TRUE
+"square-function";"Sciences et mathématiques";"fonction mathématique";353;"/tmp/icones/lucide-0.468.0/square-function.svg";TRUE
+"pi";"Sciences et mathématiques";"pi mathématiques";328;"/tmp/icones/lucide-0.468.0/pi.svg";TRUE
+"radical";"Sciences et mathématiques";"racine carrée";319;"/tmp/icones/lucide-0.468.0/radical.svg";TRUE
+"sigma";"Sciences et mathématiques";"somme statistiques";330;"/tmp/icones/lucide-0.468.0/sigma.svg";TRUE
+"divide";"Sciences et mathématiques";"division";319;"/tmp/icones/lucide-0.468.0/divide.svg";TRUE
+"equal";"Sciences et mathématiques";"égalité";290;"/tmp/icones/lucide-0.468.0/equal.svg";TRUE
+"atom";"Sciences et mathématiques";"atome physique";523;"/tmp/icones/lucide-0.468.0/atom.svg";TRUE
+"flask-conical";"Sciences et mathématiques";"chimie fiole";383;"/tmp/icones/lucide-0.468.0/flask-conical.svg";TRUE
+"microscope";"Sciences et mathématiques";"microscope";429;"/tmp/icones/lucide-0.468.0/microscope.svg";TRUE
+"telescope";"Sciences et mathématiques";"télescope";650;"/tmp/icones/lucide-0.468.0/telescope.svg";TRUE
+"lightbulb";"Sciences et mathématiques";"idée ampoule";371;"/tmp/icones/lucide-0.468.0/lightbulb.svg";TRUE
+"test-tube";"Sciences et mathématiques";"éprouvette";334;"/tmp/icones/lucide-0.468.0/test-tube.svg";TRUE
+"test-tubes";"Sciences et mathématiques";"tubes essai";442;"/tmp/icones/lucide-0.468.0/test-tubes.svg";TRUE
+"beaker";"Sciences et mathématiques";"bécher laboratoire";312;"/tmp/icones/lucide-0.468.0/beaker.svg";TRUE
+"dna";"Sciences et mathématiques";"adn génétique";614;"/tmp/icones/lucide-0.468.0/dna.svg";TRUE
+"magnet";"Sciences et mathématiques";"aimant";361;"/tmp/icones/lucide-0.468.0/magnet.svg";TRUE
+"infinity";"Sciences et mathématiques";"infini";326;"/tmp/icones/lucide-0.468.0/infinity.svg";TRUE
+"variable";"Sciences et mathématiques";"variable algèbre";365;"/tmp/icones/lucide-0.468.0/variable.svg";TRUE
+"equal-not";"Sciences et mathématiques";"différent inégalité";331;"/tmp/icones/lucide-0.468.0/equal-not.svg";TRUE
+"shapes";"Sciences et mathématiques";"formes géométriques";405;"/tmp/icones/lucide-0.468.0/shapes.svg";TRUE
+"circle";"Sciences et mathématiques";"cercle";244;"/tmp/icones/lucide-0.468.0/circle.svg";TRUE
+"hexagon";"Sciences et mathématiques";"hexagone";345;"/tmp/icones/lucide-0.468.0/hexagon.svg";TRUE
+"pentagon";"Sciences et mathématiques";"pentagone";362;"/tmp/icones/lucide-0.468.0/pentagon.svg";TRUE
+"globe";"Géographie et environnement";"globe internet monde";331;"/tmp/icones/lucide-0.468.0/globe.svg";TRUE
+"earth";"Géographie et environnement";"terre planète";469;"/tmp/icones/lucide-0.468.0/earth.svg";TRUE
+"map";"Géographie et environnement";"carte géographique";516;"/tmp/icones/lucide-0.468.0/map.svg";TRUE
+"map-pin";"Géographie et environnement";"localisation";359;"/tmp/icones/lucide-0.468.0/map-pin.svg";TRUE
+"map-pinned";"Géographie et environnement";"carte localisation";483;"/tmp/icones/lucide-0.468.0/map-pinned.svg";TRUE
+"navigation";"Géographie et environnement";"orientation gps";258;"/tmp/icones/lucide-0.468.0/navigation.svg";TRUE
+"route";"Géographie et environnement";"itinéraire trajet";344;"/tmp/icones/lucide-0.468.0/route.svg";TRUE
+"mountain";"Géographie et environnement";"montagne";248;"/tmp/icones/lucide-0.468.0/mountain.svg";TRUE
+"trees";"Géographie et environnement";"forêt";441;"/tmp/icones/lucide-0.468.0/trees.svg";TRUE
+"leaf";"Géographie et environnement";"feuille nature";368;"/tmp/icones/lucide-0.468.0/leaf.svg";TRUE
+"sun";"Géographie et environnement";"soleil";485;"/tmp/icones/lucide-0.468.0/sun.svg";TRUE
+"moon";"Géographie et environnement";"lune";258;"/tmp/icones/lucide-0.468.0/moon.svg";TRUE
+"cloud";"Géographie et environnement";"nuage";275;"/tmp/icones/lucide-0.468.0/cloud.svg";TRUE
+"cloud-rain";"Géographie et environnement";"pluie";351;"/tmp/icones/lucide-0.468.0/cloud-rain.svg";TRUE
+"snowflake";"Géographie et environnement";"neige";408;"/tmp/icones/lucide-0.468.0/snowflake.svg";TRUE
+"wind";"Géographie et environnement";"vent";336;"/tmp/icones/lucide-0.468.0/wind.svg";TRUE
+"thermometer";"Géographie et environnement";"température";266;"/tmp/icones/lucide-0.468.0/thermometer.svg";TRUE
+"droplets";"Géographie et environnement";"gouttes eau";472;"/tmp/icones/lucide-0.468.0/droplets.svg";TRUE
+"waves";"Géographie et environnement";"vagues mer";517;"/tmp/icones/lucide-0.468.0/waves.svg";TRUE
+"umbrella";"Géographie et environnement";"parapluie";315;"/tmp/icones/lucide-0.468.0/umbrella.svg";TRUE
+"tree-deciduous";"Géographie et environnement";"arbre feuillu";355;"/tmp/icones/lucide-0.468.0/tree-deciduous.svg";TRUE
+"tree-pine";"Géographie et environnement";"sapin";407;"/tmp/icones/lucide-0.468.0/tree-pine.svg";TRUE
+"flower";"Géographie et environnement";"fleur";584;"/tmp/icones/lucide-0.468.0/flower.svg";TRUE
+"sprout";"Géographie et environnement";"plantation pousse";476;"/tmp/icones/lucide-0.468.0/sprout.svg";TRUE
+"recycle";"Géographie et environnement";"recyclage";630;"/tmp/icones/lucide-0.468.0/recycle.svg";TRUE
+"cloud-sun";"Géographie et environnement";"éclaircies";437;"/tmp/icones/lucide-0.468.0/cloud-sun.svg";TRUE
+"cloud-lightning";"Géographie et environnement";"orage";312;"/tmp/icones/lucide-0.468.0/cloud-lightning.svg";TRUE
+"cloud-snow";"Géographie et environnement";"neige météo";434;"/tmp/icones/lucide-0.468.0/cloud-snow.svg";TRUE
+"rainbow";"Géographie et environnement";"arc en ciel";319;"/tmp/icones/lucide-0.468.0/rainbow.svg";TRUE
+"sunrise";"Géographie et environnement";"lever soleil";441;"/tmp/icones/lucide-0.468.0/sunrise.svg";TRUE
+"sunset";"Géographie et environnement";"coucher soleil";443;"/tmp/icones/lucide-0.468.0/sunset.svg";TRUE
+"flame";"Géographie et environnement";"feu chaleur";393;"/tmp/icones/lucide-0.468.0/flame.svg";TRUE
+"fish";"Géographie et environnement";"poisson milieu aquatique";667;"/tmp/icones/lucide-0.468.0/fish.svg";TRUE
+"mountain-snow";"Géographie et environnement";"montagne enneigée";328;"/tmp/icones/lucide-0.468.0/mountain-snow.svg";TRUE
+"locate-fixed";"Géographie et environnement";"géolocalisation";446;"/tmp/icones/lucide-0.468.0/locate-fixed.svg";TRUE
+"user";"Administration et société";"personne utilisateur";299;"/tmp/icones/lucide-0.468.0/user.svg";TRUE
+"users";"Administration et société";"population groupe";381;"/tmp/icones/lucide-0.468.0/users.svg";TRUE
+"contact";"Administration et société";"contact identité";397;"/tmp/icones/lucide-0.468.0/contact.svg";TRUE
+"building";"Administration et société";"bâtiment";524;"/tmp/icones/lucide-0.468.0/building.svg";TRUE
+"building-2";"Administration et société";"immeuble entreprise";471;"/tmp/icones/lucide-0.468.0/building-2.svg";TRUE
+"house-plug";"Administration et société";"habitat énergie";500;"/tmp/icones/lucide-0.468.0/house-plug.svg";TRUE
+"scale";"Administration et société";"balance justice droit";431;"/tmp/icones/lucide-0.468.0/scale.svg";TRUE
+"gavel";"Administration et société";"marteau justice";364;"/tmp/icones/lucide-0.468.0/gavel.svg";TRUE
+"vote";"Administration et société";"vote élection";320;"/tmp/icones/lucide-0.468.0/vote.svg";TRUE
+"scroll-text";"Administration et société";"texte officiel loi décret";419;"/tmp/icones/lucide-0.468.0/scroll-text.svg";TRUE
+"scroll";"Administration et société";"parchemin";370;"/tmp/icones/lucide-0.468.0/scroll.svg";TRUE
+"file-badge";"Administration et société";"certificat";403;"/tmp/icones/lucide-0.468.0/file-badge.svg";TRUE
+"stamp";"Administration et société";"tampon officiel";454;"/tmp/icones/lucide-0.468.0/stamp.svg";TRUE
+"signature";"Administration et société";"signature";415;"/tmp/icones/lucide-0.468.0/signature.svg";TRUE
+"badge";"Administration et société";"insigne";383;"/tmp/icones/lucide-0.468.0/badge.svg";TRUE
+"id-card";"Administration et société";"carte identité";384;"/tmp/icones/lucide-0.468.0/id-card.svg";TRUE
+"user-round";"Administration et société";"personne";279;"/tmp/icones/lucide-0.468.0/user-round.svg";TRUE
+"users-round";"Administration et société";"groupe population";336;"/tmp/icones/lucide-0.468.0/users-round.svg";TRUE
+"user-plus";"Administration et société";"ajouter personne";383;"/tmp/icones/lucide-0.468.0/user-plus.svg";TRUE
+"user-minus";"Administration et société";"retirer personne";341;"/tmp/icones/lucide-0.468.0/user-minus.svg";TRUE
+"user-check";"Administration et société";"personne validée";339;"/tmp/icones/lucide-0.468.0/user-check.svg";TRUE
+"user-x";"Administration et société";"personne supprimée";382;"/tmp/icones/lucide-0.468.0/user-x.svg";TRUE
+"person-standing";"Administration et société";"personne debout";323;"/tmp/icones/lucide-0.468.0/person-standing.svg";TRUE
+"accessibility";"Administration et société";"accessibilité handicap";398;"/tmp/icones/lucide-0.468.0/accessibility.svg";TRUE
+"hand";"Administration et société";"main";483;"/tmp/icones/lucide-0.468.0/hand.svg";TRUE
+"heart-handshake";"Administration et société";"solidarité";529;"/tmp/icones/lucide-0.468.0/heart-handshake.svg";TRUE
+"church";"Administration et société";"église";522;"/tmp/icones/lucide-0.468.0/church.svg";TRUE
+"castle";"Administration et société";"château patrimoine";490;"/tmp/icones/lucide-0.468.0/castle.svg";TRUE
+"hotel";"Administration et société";"hôtel tourisme";504;"/tmp/icones/lucide-0.468.0/hotel.svg";TRUE
+"tent";"Administration et société";"camping tourisme";326;"/tmp/icones/lucide-0.468.0/tent.svg";TRUE
+"house-plus";"Administration et société";"nouveau logement";424;"/tmp/icones/lucide-0.468.0/house-plus.svg";TRUE
+"briefcase-conveyor-belt";"Administration et société";"activité logistique";436;"/tmp/icones/lucide-0.468.0/briefcase-conveyor-belt.svg";TRUE
+"door-open";"Administration et société";"porte ouverte";428;"/tmp/icones/lucide-0.468.0/door-open.svg";TRUE
+"door-closed";"Administration et société";"porte fermée";315;"/tmp/icones/lucide-0.468.0/door-closed.svg";TRUE
+"book-user";"Administration et société";"registre annuaire";380;"/tmp/icones/lucide-0.468.0/book-user.svg";TRUE
+"car";"Transports et mobilité";"voiture";486;"/tmp/icones/lucide-0.468.0/car.svg";TRUE
+"car-front";"Transports et mobilité";"automobile";446;"/tmp/icones/lucide-0.468.0/car-front.svg";TRUE
+"bus";"Transports et mobilité";"bus";492;"/tmp/icones/lucide-0.468.0/bus.svg";TRUE
+"bus-front";"Transports et mobilité";"autobus";456;"/tmp/icones/lucide-0.468.0/bus-front.svg";TRUE
+"train-front";"Transports et mobilité";"train";427;"/tmp/icones/lucide-0.468.0/train-front.svg";TRUE
+"train-front-tunnel";"Transports et mobilité";"train tunnel";473;"/tmp/icones/lucide-0.468.0/train-front-tunnel.svg";TRUE
+"tram-front";"Transports et mobilité";"tramway";410;"/tmp/icones/lucide-0.468.0/tram-front.svg";TRUE
+"plane";"Transports et mobilité";"avion";421;"/tmp/icones/lucide-0.468.0/plane.svg";TRUE
+"plane-takeoff";"Transports et mobilité";"décollage";494;"/tmp/icones/lucide-0.468.0/plane-takeoff.svg";TRUE
+"plane-landing";"Transports et mobilité";"atterrissage";503;"/tmp/icones/lucide-0.468.0/plane-landing.svg";TRUE
+"ship";"Transports et mobilité";"navire";543;"/tmp/icones/lucide-0.468.0/ship.svg";TRUE
+"sailboat";"Transports et mobilité";"voilier";324;"/tmp/icones/lucide-0.468.0/sailboat.svg";TRUE
+"bike";"Transports et mobilité";"vélo";365;"/tmp/icones/lucide-0.468.0/bike.svg";TRUE
+"truck";"Transports et mobilité";"camion";468;"/tmp/icones/lucide-0.468.0/truck.svg";TRUE
+"ambulance";"Transports et mobilité";"ambulance";553;"/tmp/icones/lucide-0.468.0/ambulance.svg";TRUE
+"fuel";"Transports et mobilité";"carburant";444;"/tmp/icones/lucide-0.468.0/fuel.svg";TRUE
+"circle-parking";"Transports et mobilité";"stationnement";285;"/tmp/icones/lucide-0.468.0/circle-parking.svg";TRUE
+"traffic-cone";"Transports et mobilité";"chantier circulation";561;"/tmp/icones/lucide-0.468.0/traffic-cone.svg";TRUE
+"rail-symbol";"Transports et mobilité";"réseau ferroviaire";289;"/tmp/icones/lucide-0.468.0/rail-symbol.svg";TRUE
+"signpost";"Transports et mobilité";"signalisation";428;"/tmp/icones/lucide-0.468.0/signpost.svg";TRUE
+"signpost-big";"Transports et mobilité";"panneau direction";339;"/tmp/icones/lucide-0.468.0/signpost-big.svg";TRUE
+"footprints";"Transports et mobilité";"marche piéton";520;"/tmp/icones/lucide-0.468.0/footprints.svg";TRUE
+"milestone";"Transports et mobilité";"borne";388;"/tmp/icones/lucide-0.468.0/milestone.svg";TRUE
+"anchor";"Transports et mobilité";"ancre port";309;"/tmp/icones/lucide-0.468.0/anchor.svg";TRUE
+"baggage-claim";"Transports et mobilité";"bagages tourisme";441;"/tmp/icones/lucide-0.468.0/baggage-claim.svg";TRUE
+"hospital";"Santé et population";"hôpital";451;"/tmp/icones/lucide-0.468.0/hospital.svg";TRUE
+"heart";"Santé et population";"coeur";360;"/tmp/icones/lucide-0.468.0/heart.svg";TRUE
+"heart-pulse";"Santé et population";"santé rythme cardiaque";416;"/tmp/icones/lucide-0.468.0/heart-pulse.svg";TRUE
+"stethoscope";"Santé et population";"médecin";399;"/tmp/icones/lucide-0.468.0/stethoscope.svg";TRUE
+"pill";"Santé et population";"médicament";316;"/tmp/icones/lucide-0.468.0/pill.svg";TRUE
+"syringe";"Santé et population";"seringue vaccin";409;"/tmp/icones/lucide-0.468.0/syringe.svg";TRUE
+"bandage";"Santé et population";"pansement";426;"/tmp/icones/lucide-0.468.0/bandage.svg";TRUE
+"cross";"Santé et population";"croix médicale";423;"/tmp/icones/lucide-0.468.0/cross.svg";TRUE
+"briefcase-medical";"Santé et population";"trousse médicale";413;"/tmp/icones/lucide-0.468.0/briefcase-medical.svg";TRUE
+"activity";"Santé et population";"activité santé";346;"/tmp/icones/lucide-0.468.0/activity.svg";TRUE
+"baby";"Santé et population";"bébé naissance";467;"/tmp/icones/lucide-0.468.0/baby.svg";TRUE
+"brain";"Santé et population";"cerveau";746;"/tmp/icones/lucide-0.468.0/brain.svg";TRUE
+"bone";"Santé et population";"os";416;"/tmp/icones/lucide-0.468.0/bone.svg";TRUE
+"ear";"Santé et population";"oreille";337;"/tmp/icones/lucide-0.468.0/ear.svg";TRUE
+"hand-heart";"Santé et population";"soin aide";519;"/tmp/icones/lucide-0.468.0/hand-heart.svg";TRUE
+"heart-crack";"Santé et population";"coeur brisé";398;"/tmp/icones/lucide-0.468.0/heart-crack.svg";TRUE
+"hand-helping";"Santé et population";"aide accompagnement";404;"/tmp/icones/lucide-0.468.0/hand-helping.svg";TRUE
+"weight";"Santé et population";"poids";361;"/tmp/icones/lucide-0.468.0/weight.svg";TRUE
+"bed";"Santé et population";"lit";317;"/tmp/icones/lucide-0.468.0/bed.svg";TRUE
+"bed-double";"Santé et population";"lit double";368;"/tmp/icones/lucide-0.468.0/bed-double.svg";TRUE
+"glasses";"Santé et population";"lunettes vision";418;"/tmp/icones/lucide-0.468.0/glasses.svg";TRUE
+"thermometer-sun";"Santé et population";"chaleur";418;"/tmp/icones/lucide-0.468.0/thermometer-sun.svg";TRUE
+"thermometer-snowflake";"Santé et population";"froid";403;"/tmp/icones/lucide-0.468.0/thermometer-snowflake.svg";TRUE
+"droplet";"Santé et population";"goutte";325;"/tmp/icones/lucide-0.468.0/droplet.svg";TRUE
+"salad";"Santé et population";"alimentation";539;"/tmp/icones/lucide-0.468.0/salad.svg";TRUE
+"calendar";"Organisation et communication";"calendrier";330;"/tmp/icones/lucide-0.468.0/calendar.svg";TRUE
+"calendar-days";"Organisation et communication";"jours calendrier";484;"/tmp/icones/lucide-0.468.0/calendar-days.svg";TRUE
+"calendar-check";"Organisation et communication";"rendez vous";359;"/tmp/icones/lucide-0.468.0/calendar-check.svg";TRUE
+"calendar-clock";"Organisation et communication";"agenda heure";424;"/tmp/icones/lucide-0.468.0/calendar-clock.svg";TRUE
+"clock";"Organisation et communication";"horloge temps";285;"/tmp/icones/lucide-0.468.0/clock.svg";TRUE
+"timer";"Organisation et communication";"chronomètre";327;"/tmp/icones/lucide-0.468.0/timer.svg";TRUE
+"hourglass";"Organisation et communication";"sablier";432;"/tmp/icones/lucide-0.468.0/hourglass.svg";TRUE
+"mail";"Organisation et communication";"courriel email";318;"/tmp/icones/lucide-0.468.0/mail.svg";TRUE
+"mail-open";"Organisation et communication";"message ouvert";387;"/tmp/icones/lucide-0.468.0/mail-open.svg";TRUE
+"inbox";"Organisation et communication";"boîte réception";388;"/tmp/icones/lucide-0.468.0/inbox.svg";TRUE
+"send";"Organisation et communication";"envoyer";393;"/tmp/icones/lucide-0.468.0/send.svg";TRUE
+"message-square";"Organisation et communication";"message";285;"/tmp/icones/lucide-0.468.0/message-square.svg";TRUE
+"message-circle";"Organisation et communication";"discussion";254;"/tmp/icones/lucide-0.468.0/message-circle.svg";TRUE
+"messages-square";"Organisation et communication";"conversation";348;"/tmp/icones/lucide-0.468.0/messages-square.svg";TRUE
+"phone";"Organisation et communication";"téléphone";509;"/tmp/icones/lucide-0.468.0/phone.svg";TRUE
+"phone-call";"Organisation et communication";"appel";590;"/tmp/icones/lucide-0.468.0/phone-call.svg";TRUE
+"phone-off";"Organisation et communication";"appel coupé";574;"/tmp/icones/lucide-0.468.0/phone-off.svg";TRUE
+"megaphone";"Organisation et communication";"annonce";290;"/tmp/icones/lucide-0.468.0/megaphone.svg";TRUE
+"at-sign";"Organisation et communication";"arobase";299;"/tmp/icones/lucide-0.468.0/at-sign.svg";TRUE
+"hash";"Organisation et communication";"dièse numéro";373;"/tmp/icones/lucide-0.468.0/hash.svg";TRUE
+"notebook-text";"Organisation et communication";"carnet";428;"/tmp/icones/lucide-0.468.0/notebook-text.svg";TRUE
+"list-todo";"Organisation et communication";"tâches";359;"/tmp/icones/lucide-0.468.0/list-todo.svg";TRUE
+"clipboard-pen";"Organisation et communication";"liste édition";502;"/tmp/icones/lucide-0.468.0/clipboard-pen.svg";TRUE
+"clipboard-pen-line";"Organisation et communication";"éditer notes";539;"/tmp/icones/lucide-0.468.0/clipboard-pen-line.svg";TRUE
+"calendar-range";"Organisation et communication";"période";430;"/tmp/icones/lucide-0.468.0/calendar-range.svg";TRUE
+"calendar-plus";"Organisation et communication";"ajouter événement";398;"/tmp/icones/lucide-0.468.0/calendar-plus.svg";TRUE
+"calendar-x";"Organisation et communication";"annuler événement";382;"/tmp/icones/lucide-0.468.0/calendar-x.svg";TRUE
+"clock-4";"Organisation et communication";"heure";285;"/tmp/icones/lucide-0.468.0/clock-4.svg";TRUE
+"timer-reset";"Organisation et communication";"réinitialiser chronomètre";340;"/tmp/icones/lucide-0.468.0/timer-reset.svg";TRUE
+"alarm-clock";"Organisation et communication";"réveil alarme";384;"/tmp/icones/lucide-0.468.0/alarm-clock.svg";TRUE
+"factory";"Industrie énergie et agriculture";"usine industrie";378;"/tmp/icones/lucide-0.468.0/factory.svg";TRUE
+"tractor";"Industrie énergie et agriculture";"tracteur agriculture";549;"/tmp/icones/lucide-0.468.0/tractor.svg";TRUE
+"wheat";"Industrie énergie et agriculture";"blé céréales";904;"/tmp/icones/lucide-0.468.0/wheat.svg";TRUE
+"shovel";"Industrie énergie et agriculture";"pelle";358;"/tmp/icones/lucide-0.468.0/shovel.svg";TRUE
+"hammer";"Industrie énergie et agriculture";"marteau";459;"/tmp/icones/lucide-0.468.0/hammer.svg";TRUE
+"wrench";"Industrie énergie et agriculture";"clé outil";376;"/tmp/icones/lucide-0.468.0/wrench.svg";TRUE
+"drill";"Industrie énergie et agriculture";"perceuse";537;"/tmp/icones/lucide-0.468.0/drill.svg";TRUE
+"construction";"Industrie énergie et agriculture";"construction chantier";435;"/tmp/icones/lucide-0.468.0/construction.svg";TRUE
+"hard-hat";"Industrie énergie et agriculture";"casque chantier";392;"/tmp/icones/lucide-0.468.0/hard-hat.svg";TRUE
+"package";"Industrie énergie et agriculture";"colis";460;"/tmp/icones/lucide-0.468.0/package.svg";TRUE
+"boxes";"Industrie énergie et agriculture";"cartons stocks";824;"/tmp/icones/lucide-0.468.0/boxes.svg";TRUE
+"warehouse";"Industrie énergie et agriculture";"entrepôt";432;"/tmp/icones/lucide-0.468.0/warehouse.svg";TRUE
+"container";"Industrie énergie et agriculture";"conteneur";506;"/tmp/icones/lucide-0.468.0/container.svg";TRUE
+"forklift";"Industrie énergie et agriculture";"chariot élévateur";377;"/tmp/icones/lucide-0.468.0/forklift.svg";TRUE
+"battery";"Industrie énergie et agriculture";"batterie énergie";311;"/tmp/icones/lucide-0.468.0/battery.svg";TRUE
+"battery-charging";"Industrie énergie et agriculture";"charge batterie";393;"/tmp/icones/lucide-0.468.0/battery-charging.svg";TRUE
+"zap";"Industrie énergie et agriculture";"électricité";379;"/tmp/icones/lucide-0.468.0/zap.svg";TRUE
+"power";"Industrie énergie et agriculture";"alimentation";276;"/tmp/icones/lucide-0.468.0/power.svg";TRUE
+"utility-pole";"Industrie énergie et agriculture";"poteau électrique";374;"/tmp/icones/lucide-0.468.0/utility-pole.svg";TRUE
+"battery-full";"Industrie énergie et agriculture";"batterie pleine";438;"/tmp/icones/lucide-0.468.0/battery-full.svg";TRUE

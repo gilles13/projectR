@@ -35,7 +35,7 @@ systimeFR = format(Sys.time(), "%d %B %Y, %H:%M:%S")
 
 # CODE
 
-fichiers = list.files(params$dir, full.names = T, recursive = T)
+fichiers = list.files(params$current, full.names = T, recursive = T)
 fichiersR = fichiers[grepl("\\.(R|Rmd)$", fichiers)]
 nblignes = sapply(fichiersR, function(f) length(readLines(f, warn = FALSE)))
 

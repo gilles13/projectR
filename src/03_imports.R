@@ -2,7 +2,7 @@
 # ------------------------------------------------------------------------------
 ## GEO
 
-sf::st_layers(file.path(params$dir_geo, "ADE-COG_4-0_GPKG_LAMB93_FXX-ED2025-01-01.gpkg"))
+# sf::st_layers(file.path(params$dir_geo, "ADE-COG_4-0_GPKG_LAMB93_FXX-ED2025-01-01.gpkg"))
 
 depFM = sf::st_read(file.path(params$dir_geo, "ADE-COG_4-0_GPKG_LAMB93_FXX-ED2025-01-01.gpkg"),
                     layer = "departement",
@@ -75,7 +75,7 @@ publipaca = read.csv2(file.path(params$dir_out, "publipaca.csv"))
 # publi IP
 publiinseeprem = read.csv2(file.path(params$dir_out, "publiinseeprem.csv"))
 # publi all
-publiall = rbind(publipaca, publiinseeprem)
+# publiall = rbind(publipaca, publiinseeprem)
 
 # ------------------------------------------------------------------------------
 

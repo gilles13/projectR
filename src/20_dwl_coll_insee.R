@@ -161,9 +161,12 @@ parse_fichier = function(chemin) {
 # col 112 : insee flash paca
 # col 85 : insee dossier paca
 # col 116 : insee premiere
-urls = unique(unlist(lapply(c("31", "112", "85"), liste_collection)))
-urls = unique(unlist(lapply(c("116"), liste_collection)))
-chemins = telecharger(urls, max_active = 8)
+# col 1 : insee dossier
+urlspaca = unique(unlist(lapply(c("31", "112", "85"), liste_collection)))
+urlsip = unique(unlist(lapply(c("116"), liste_collection)))
+urlsid = unique(unlist(lapply(c("1"), liste_collection)))
+
+chemins = telecharger(urlsid, max_active = 8)
 
 res = lapply(chemins, function(f) {
   tryCatch(parse_fichier(f), error = function(e) {
@@ -171,11 +174,13 @@ res = lapply(chemins, function(f) {
   })
 })
 
-publipaca = do.call(rbind, res)
+# publipaca = do.call(rbind, res)
 # publiinseeprem = do.call(rbind, res)
+publiinseedoss = do.call(rbind, res)
 
 # table(publipaca$annee, useNA = "ifany")
-table(publiinseeprem$annee, useNA = "ifany")
+# table(publiinseeprem$annee, useNA = "ifany")
+table(publiinseedoss$annee, useNA = "ifany")
 
 publiinseeprem |> 
     dplyr::as_tibble() |> 
@@ -191,3 +196,9 @@ publipaca |>
     dplyr::select(-num) |> 
     write.csv2(file.path(params$dir_out, "publipaca.csv"), row.names = F)
 
+publiinseedoss |> 
+    dplyr::as_tibble() |> 
+    dplyr::arrange(desc(annee), desc(numero)) |> 
+    tidyr::separate(ref, into = c("coll", "num"), sep = " ") |> 
+    dplyr::select(-num) |> 
+    write.csv2(file.path(params$dir_out, "publiinseedoss.csv"), row.names = F)

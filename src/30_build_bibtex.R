@@ -61,6 +61,9 @@ ecrire_bib = function(df, fichier = "biblio.bib") {
 ecrire_bib(publipaca,
            fichier = file.path(params$dir_in, "biblioPACA.bib"))
 
-# ou pour une année seulement
-ecrire_bib(publiinseeprem[!is.na(publiinseeprem$annee) & publiinseeprem$annee == "2019", ], 
-           fichier = file.path(params$dir_out, "biblio_2019.bib"))
+ecrire_bib(publiinseedoss,
+           fichier = file.path(params$dir_in, "biblio_insee_dossier.bib"))
+
+# # ou pour une année seulement
+# ecrire_bib(publiinseeprem[!is.na(publiinseeprem$annee) & publiinseeprem$annee == "2019", ], 
+#            fichier = file.path(params$dir_out, "biblio_2019.bib"))

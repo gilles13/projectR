@@ -1,10 +1,10 @@
 # 01_params
 # ------------------------------------------------------------------------------
 
-setwd("~/Documents/wip/insee/etude")
+setwd(pathProject)
 
 params = list(
-              dir = "/home/gilles/Documents/wip/insee/etude",
+              current = ".",
               dir_out = "output",
               dir_out_img = "output/img",
               dir_out_docs = "output/docs",

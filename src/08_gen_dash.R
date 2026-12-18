@@ -47,6 +47,7 @@ ft_equipe =
     relocate(libfonc, .after = fonc) |> 
     select(-fonc) |> 
     flextable() |> 
+    theme_vanilla() |>
     autofit()
 
 ft_arbo = 
@@ -70,6 +71,9 @@ ft_tab02 =
     bg(i = ~ REGION == params$region, bg = "#DCE6F1") |>
     color(i = ~ REGION == params$region, color = "#003366") |>
     bold(i = ~ REGION == params$region, bold = TRUE) |> 
+    set_caption(
+       paste0("Résidences principales par région")
+       ) |> 
     add_footer_lines(
     values = as_paragraph(
       as_chunk("Source : "),
@@ -102,8 +106,9 @@ ft_tab03 =
 racine = "https://www.insee.fr/fr/statistiques/"
 
 dt_publi =
-    publiall |> 
+    publipaca |> 
     dplyr::as_tibble() |> 
+    dplyr::select(-region, -resume_court, -resume) |> 
     dplyr::mutate(link = paste0("https://www.insee.fr/fr/statistiques/", id)) |> 
     dplyr::mutate(url = sprintf('<a href="%s" target="_blank" rel="noopener noreferrer">%s</a>',
                                 link, id)) |> 
@@ -119,6 +124,8 @@ dt_publi =
                                   scrollX = TRUE,
                                   language = list(url = NULL)))
 
+# ------------------------------------------------------------------------------
+
 tabs = list(
   "Projet" = tagList(
     row(h = 4,
@@ -129,9 +136,8 @@ tabs = list(
         col(box(title = "", 
                 images_row(
                            c(
-                             "input/assets/logos/logo_insee.svg",
-                             "input/assets/logos/logo_region.jpg",
-                             "input/assets/logos/logo_dares.png"
+                             "input/assets/logos/logo_indsai.png",
+                             "input/assets/logos/logo_region_paca.png"
                              ),
                            height = "80px",
                            align = "left",
@@ -140,21 +146,59 @@ tabs = list(
             )
         )
    ),
-  "Synthèse" = tagList(
-    row(h = 1,
-        col(kpi_icone("Bénéfice", "245 k€", icone_billet,
-                      color = "#28a745", detail = "+8 % vs 2025"), w = 3),
-        col(kpi_icone("Nb de ligne de code", nblignesAll,
-                      color = "#F54925",
-                      detail = "c'est beaucoup trop !",
-                      detail_color = "#F54925",
-                      icone_fichier("input/assets/saeba.jpg")), w = 3),
-        col(box(title = "Avancement", jauge(72),
+   "Synthèse" = tab_2col(
+    kpis_g = list(
+      kpi_icone("Partenaire",
+                "SGA",
+                color = "#ECF00C",
+                detail = "secrétariat général pour l'administration",
+                detail_color = "#000000",
+                icone_fichier("input/assets/icones/handshake.svg")
+                ),
+      kpi_icone("Réf doc",
+                "Dossier 0123",
+                icone_fichier("input/assets/icones/folder.svg"),
+                color = "#27A9F5",
+                detail = "après le 0122",
+                detail_color = "#27A9F5"
+                ),
+      kpi_icone("Plateforme",
+                "AWS",
+                icone_fichier("input/assets/icones/network.svg"),
+                color = "#F527DA",
+                detail = "serveur-007AXC",
+                detail_color = "#F527DA"
+                ),
+      kpi_icone("Habilitation",
+                "Secret défense",
+                icone_fichier("input/assets/icones/lock.svg"),
+                color = "#000000",
+                detail = "remplir le formulaire B32 sur SI-A-MOUA",
+                detail_color = "#000000"
+                ),
+      kpi_icone("Repo",
+                "gilles13/projectR",
+                icone_fichier("input/assets/icones/github.svg"),
+                color = "#268378",
+                detail = "github.com",
+                detail_color = "#268378"
+                ),
+      kpi_icone("Nb de ligne de code",
+                nblignesAll,
+                color = "#F54925",
+                detail = "c'est beaucoup trop !",
+                detail_color = "#F54925",
+                icone_fichier("input/assets/icones/code.svg")
+                )
+      ),
+    bloc_g = box(title = "Equipe", ft_html(ft_equipe)),
+    kpi_d = box(title = "Avancement", jauge(18),
                 content_class = "avec-jauge"),
-            w = 6)),
-    row(h = 8,
-        col(box(title = "Équipe projet", ft_html(ft_equipe)), w = 6),
-        col(box(title = "Journal", md_file("input/notes.txt")), w = 6))
+    bloc_d = box(title = "Commentaire", md_file("input/notes.txt")),
+    ncol = 2,
+    h_g = c(2, 3),
+    h_d = c(1, 8),
+    w = c(6, 6)
   ),
 #   "Définitions" = row(
 #       col(w = 12,
@@ -187,7 +231,7 @@ tabs = list(
 #     row(h = 1,
 #         col(box(title = "PESP", bibliographie("input/biblio.bib")), w = 12)),
     row(h = 4,
-        col(box(title = "Autres ressources", dt_publi, w = 12)))
+        col(box(title = "Autres ressources", htmltools::as.tags(dt_publi), w = 12)))
     ),
   ##############
   # METADONNEES
